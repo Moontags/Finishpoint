@@ -473,8 +473,8 @@ export function KalenteriVaraus({
                     }}
                     className={`rounded-lg border border-slate-400 bg-transparent px-1 py-2.5 text-center sm:py-2 lg:py-1 ${
                       selected
-                        ? "text-[#1a2e4a] font-semibold"
-                        : "text-[#1a2e4a]"
+                        ? "text-[#f0ede8] font-semibold"
+                        : "text-[#f0ede8]"
                     } ${disabled ? "cursor-not-allowed text-slate-400" : ""}`}
                   >
                     <span className={`block text-[11px] uppercase tracking-[0.06em] lg:text-[10px] ${selected ? "text-slate-700" : "text-slate-500"}`}>
@@ -490,7 +490,7 @@ export function KalenteriVaraus({
                           {t("calendar.reserved", "Varattu")}
                         </span>
                       ) : today ? (
-                        <span className="mx-auto block h-1.5 w-1.5 rounded-full bg-[#1a2e4a]" />
+                        <span className="mx-auto block h-1.5 w-1.5 rounded-full bg-[#e85d1a]" />
                       ) : null}
                     </span>
                   </button>
@@ -519,7 +519,7 @@ export function KalenteriVaraus({
                 <button
                   type="button"
                   onClick={() => setIsTimeMenuOpen((current) => !current)}
-                  className="flex w-full items-center justify-between bg-transparent px-4 py-3 text-left text-[17px] text-[#1a2e4a] lg:py-2.5"
+                  className="flex w-full items-center justify-between bg-transparent px-4 py-3 text-left text-[17px] text-[#f0ede8] lg:py-2.5"
                   aria-expanded={isTimeMenuOpen}
                   aria-label={t("calendar.select_arrival_time", "Valitse saapumisaika")}
                 >
@@ -546,8 +546,8 @@ export function KalenteriVaraus({
                           isTimeSlotUnavailable(slot)
                             ? "cursor-not-allowed text-slate-400 line-through"
                             : selectedTime === slot
-                            ? "text-[#1a2e4a] font-semibold"
-                            : "text-[#1a2e4a]"
+                            ? "text-[#f0ede8] font-semibold"
+                            : "text-[#f0ede8]"
                         }`}
                       >
                         <span className="flex items-center justify-between gap-3">
@@ -563,7 +563,7 @@ export function KalenteriVaraus({
               </div>
 
               {selectedTime && driveToDestinationMinutes !== null && driveFromRiihimakiMinutes !== null ? (
-                <div className="mt-3 rounded-[10px] bg-transparent px-4 py-3 text-[13px] leading-7 text-[#1a2e4a]">
+                <div className="mt-3 rounded-[10px] bg-transparent px-4 py-3 text-[13px] leading-7 text-[#f0ede8]">
                   <p>📍 {t("calendar.arrival_at_destination", "Saapuminen kohteeseen")}: ~{selectedTime}</p>
                   <p>
                     ⏱ {t("calendar.estimated_total_duration", "Arvioitu kuljetuksen kokonaiskesto")}: {durationLabel(WORK_DURATION_MINUTES + driveToDestinationMinutes)}

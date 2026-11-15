@@ -8,7 +8,7 @@ import { useLanguage } from "@/lib/LanguageContext";
 import { MONTHLY_CONTRACT_SERVICE_TYPE } from "@/lib/services";
 
 const sectionClass =
-  "rounded-2xl border border-slate-300 bg-white/30 p-5 shadow-sm backdrop-blur-sm sm:p-8";
+  "business-card rounded-2xl border border-slate-300 bg-white/30 p-5 shadow-sm backdrop-blur-sm sm:p-8";
 
 export function YritysasiakkaatPage() {
   const { t } = useLanguage();
@@ -26,6 +26,7 @@ export function YritysasiakkaatPage() {
 
   return (
     <ServicePageLayout
+      className="business-page"
       label={t("yritys.hero.label", "Yrityksille")}
       title={t("yritys.hero.title", "Kuljetuspalvelut yrityksille")}
       description={t(
@@ -67,7 +68,7 @@ export function YritysasiakkaatPage() {
 
       {/* Tarjouslomake — sama komponentti kuin etusivulla, palvelutyyppi
           esivalittuna kuukausisopimukseksi. */}
-      <section className="rounded-2xl border border-slate-300 bg-white/30 shadow-sm backdrop-blur-sm">
+      <section className="business-card rounded-2xl border border-slate-300 bg-white/30 shadow-sm backdrop-blur-sm">
         <QuoteRequestForm initialServiceType={MONTHLY_CONTRACT_SERVICE_TYPE} />
       </section>
     </ServicePageLayout>

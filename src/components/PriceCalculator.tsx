@@ -199,11 +199,11 @@ function AddressAutocompleteField({
           style={{
             width: '100%',
             borderRadius: '12px',
-            border: '1px solid #94a3b8',
-            background: '#fff',
+            border: '1px solid #484842',
+            background: 'transparent',
             padding: '12px 18px',
             fontSize: 15,
-            color: '#1e293b',
+            color: '#f0ede8',
             outline: 'none',
             marginBottom: 0,
           }}
@@ -218,7 +218,7 @@ function AddressAutocompleteField({
               right: 0,
               zIndex: 99999,
               marginTop: '4px',
-              backgroundColor: '#1e1e2e',
+              backgroundColor: '#181818',
               border: '1px solid #444',
               borderRadius: '8px',
               overflow: 'visible',
@@ -240,7 +240,7 @@ function AddressAutocompleteField({
                   color: '#fff',
                   borderBottom: i < suggestions.length - 1 ? '1px solid #333' : 'none',
                 }}
-                onMouseEnter={e => (e.currentTarget.style.backgroundColor = '#2563eb')}
+                onMouseEnter={e => (e.currentTarget.style.backgroundColor = '#e85d1a26')}
                 onMouseLeave={e => (e.currentTarget.style.backgroundColor = 'transparent')}
               >
                 {s.label}

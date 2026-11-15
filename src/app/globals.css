@@ -1,16 +1,16 @@
 @import "tailwindcss";
 
 :root {
-  --background: #f8fafc;
-  --foreground: #0f172a;
-  --muted: #475569;
+  --background: #161616;
+  --foreground: #f0ede8;
+  --muted: #b3b3aa;
   --card: #ffffff;
-  --card-border: #e2e8f0;
-  --accent: #2563eb;
-  --accent-strong: #3b82f6;
+  --card-border: #383838;
+  --accent: #e85d1a;
+  --accent-strong: #e85d1a;
   /* Laskuriosion ja footerin yhteinen taustasävy. Oletus on muun sivuston
      pintaväri; etusivu ylikirjoittaa tämän (ks. .home-page). */
-  --surface-panel: #f5f6f8;
+  --surface-panel: #161616;
 }
 
 @theme inline {
@@ -24,32 +24,32 @@ html {
   scroll-behavior: smooth;
   overflow-x: hidden;
   overscroll-behavior-y: none;
-  background-color: #f5f6f8;
+  background-color: #161616;
 }
 
 body {
   margin: 0;
   min-height: 100vh;
   overflow-x: hidden;
-  background-color: #f5f6f8;
+  background-color: #161616;
   background-image:
-    radial-gradient(circle at top, rgba(37, 99, 235, 0.14), transparent 32%),
-    linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
+    radial-gradient(circle at top, rgba(232, 93, 26, 0.025), transparent 32%),
+    linear-gradient(180deg, #111111 0%, #212121 100%);
   color: var(--foreground);
   font-family: var(--font-montserrat), sans-serif;
   padding-bottom: env(safe-area-inset-bottom);
 }
 
 .home-hero-bg {
-  background-color: #f7f8fb;
+  background-color: #161616;
   background-image:
-    radial-gradient(120% 85% at 12% 0%, rgba(59, 130, 246, 0.14), transparent 58%),
-    linear-gradient(180deg, #ffffff 0%, #f4f7fb 58%, #f5f6f8 100%),
-    repeating-linear-gradient(45deg, rgba(15, 23, 42, 0.02) 0 1px, transparent 1px 4px);
+    radial-gradient(120% 85% at 12% 0%, rgba(232, 93, 26, 0.025), transparent 58%),
+    linear-gradient(180deg, #111111 0%, #0a0a0a 58%, #0a0a0a 100%),
+    repeating-linear-gradient(45deg, rgba(240, 237, 232, 0.02) 0 1px, transparent 1px 4px);
 }
 
 ::selection {
-  background: rgba(59, 130, 246, 0.35);
+  background: rgba(232, 93, 26, 0.35);
   color: #ffffff;
 }
 
@@ -57,8 +57,8 @@ body {
 
 .area-hero {
   padding: 80px 5vw 64px;
-  background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
-  border-bottom: 1px solid rgba(37, 99, 235, 0.1);
+  background: linear-gradient(135deg, #212121 0%, #212121 100%);
+  border-bottom: 1px solid rgba(232, 93, 26, 0.1);
 }
 
 .area-hero__inner { max-width: 640px; }
@@ -68,7 +68,7 @@ body {
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: #2563eb;
+  color: #e85d1a;
   margin-bottom: 10px;
 }
 
@@ -76,12 +76,12 @@ body {
   font-size: clamp(28px, 4vw, 48px);
   font-weight: 800;
   margin: 0 0 16px;
-  color: #0f172a;
+  color: #f0ede8;
 }
 
 .area-hero__sub {
   font-size: clamp(15px, 2vw, 18px);
-  color: #475569;
+  color: #b3b3aa;
   margin-bottom: 28px;
   line-height: 1.6;
 }
@@ -111,11 +111,11 @@ body {
   min-height: 48px;
 }
 
-.btn--primary { background: #2563eb; color: #fff; }
-.btn--primary:hover { background: #1d4ed8; }
+.btn--primary { background: #e85d1a; color: #fff; }
+.btn--primary:hover { background: #ff7a3d; }
 
-.btn--outline { background: transparent; color: #2563eb; border-color: #2563eb; }
-.btn--outline:hover { background: #eff6ff; }
+.btn--outline { background: transparent; color: #e85d1a; border-color: #e85d1a; }
+.btn--outline:hover { background: #212121; }
 
 .btn--outline-light { background: transparent; color: #fff; border-color: rgba(255,255,255,0.6); }
 .btn--outline-light:hover { background: rgba(255,255,255,0.12); }
@@ -129,7 +129,7 @@ body {
 }
 
 .area-section--tinted {
-  background: #f8fafc;
+  background: #161616;
   max-width: 100%;
   padding: 56px 5vw;
 }
@@ -139,7 +139,7 @@ body {
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: #2563eb;
+  color: #e85d1a;
   margin-bottom: 10px;
 }
 
@@ -147,7 +147,7 @@ body {
   font-size: clamp(22px, 3vw, 36px);
   font-weight: 800;
   margin: 0 0 28px;
-  color: #0f172a;
+  color: #f0ede8;
 }
 
 .area-title--sm { font-size: clamp(20px, 2.5vw, 28px); }
@@ -161,17 +161,17 @@ body {
 .area-service-card {
   display: block;
   padding: 24px;
-  background: #fff;
-  border: 1px solid #e2e8f0;
+  background: #181818;
+  border: 1px solid #383838;
   border-radius: 12px;
   text-decoration: none;
-  color: #0f172a;
+  color: #f0ede8;
   transition: all 0.15s;
 }
 
 .area-service-card:hover {
-  border-color: #2563eb;
-  box-shadow: 0 4px 16px rgba(37, 99, 235, 0.1);
+  border-color: #e85d1a;
+  box-shadow: 0 4px 16px rgba(232, 93, 26, 0.1);
   transform: translateY(-2px);
 }
 
@@ -179,12 +179,12 @@ body {
   font-size: 16px;
   font-weight: 700;
   margin: 0 0 8px;
-  color: #0f172a;
+  color: #f0ede8;
 }
 
 .area-service-card p {
   font-size: 14px;
-  color: #475569;
+  color: #b3b3aa;
   line-height: 1.6;
   margin: 0;
 }
@@ -211,8 +211,8 @@ body {
 }
 
 .area-tags li {
-  background: #dbeafe;
-  color: #1d4ed8;
+  background: #212121;
+  color: #ff7a3d;
   border-radius: 20px;
   padding: 6px 14px;
   font-size: 13px;
@@ -226,8 +226,8 @@ body {
 }
 
 .area-stat {
-  background: #fff;
-  border: 1px solid #e2e8f0;
+  background: #181818;
+  border: 1px solid #383838;
   border-radius: 12px;
   padding: 20px;
   text-align: center;
@@ -237,18 +237,18 @@ body {
   display: block;
   font-size: 28px;
   font-weight: 800;
-  color: #2563eb;
+  color: #e85d1a;
 }
 
 .area-stat__label {
   display: block;
   font-size: 13px;
-  color: #475569;
+  color: #b3b3aa;
   margin-top: 4px;
 }
 
 .area-cta {
-  background: linear-gradient(135deg, #1e40af 0%, #2563eb 100%);
+  background: linear-gradient(135deg, #ff7a3d 0%, #e85d1a 100%);
   padding: 64px 5vw;
   text-align: center;
   color: #fff;
@@ -278,11 +278,11 @@ body {
   .area-cta__btns { flex-direction: row; }
 }
 
-.area-other { border-top: 1px solid #e2e8f0; }
+.area-other { border-top: 1px solid #383838; }
 
 .area-other__sub {
   font-size: 15px;
-  color: #475569;
+  color: #b3b3aa;
   margin-bottom: 16px;
 }
 
@@ -300,11 +300,11 @@ body {
   display: inline-flex;
   align-items: center;
   padding: 12px 20px;
-  background: #f8fafc;
-  border: 1px solid #e2e8f0;
+  background: #161616;
+  border: 1px solid #383838;
   border-radius: 8px;
   text-decoration: none;
-  color: #0f172a;
+  color: #f0ede8;
   font-size: 14px;
   font-weight: 600;
   min-height: 48px;
@@ -312,9 +312,9 @@ body {
 }
 
 .area-other__link:hover {
-  border-color: #2563eb;
-  color: #2563eb;
-  background: #eff6ff;
+  border-color: #e85d1a;
+  color: #e85d1a;
+  background: #212121;
 }
 
 /* ===== SAAVUTETTAVUUS – WCAG 2.1 AA ===== */
@@ -336,58 +336,58 @@ body {
 /* Fokus-indikaattorit näppäimistökäyttäjille */
 a:focus-visible,
 button:focus-visible {
-  outline: 3px solid #2563eb;
+  outline: 3px solid #e85d1a;
   outline-offset: 2px;
 }
 
 /* Homepage: light panels, intrinsic grids and comfortable touch targets. */
-.home-page { --surface-panel: #eaf4ff; background: linear-gradient(180deg, #edf6ff 0, #fff 780px, #f5faff 100%); }
+.home-page { --surface-panel: #161616; background: #161616; }
 .home-container { width: min(100% - 48px, 1200px); margin-inline: auto; }
-.home-page h1, .home-page h2, .home-page h3 { color: #082252; }
+.home-page h1, .home-page h2, .home-page h3 { color: #f0ede8; }
 .home-page h2 { font-size: clamp(24px, 2.7vw, 34px); line-height: 1.2; font-weight: 750; letter-spacing: -.035em; }
 .home-hero { display: grid; grid-template-columns: 1fr 1.15fr; align-items: center; gap: 24px; padding-block: 24px 32px; }
-.home-eyebrow { color: #355987; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .18em; margin-bottom: 16px; }
+.home-eyebrow { color: #f0ede8; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .18em; margin-bottom: 16px; }
 .home-hero h1 { font-size: clamp(34px, 4.4vw, 60px); line-height: 1.04; font-weight: 800; letter-spacing: -.05em; }
-.home-hero-copy > p:not(.home-eyebrow) { color: #466185; font-size: clamp(16px, 1.6vw, 21px); line-height: 1.55; margin-block: 20px; max-width: 440px; }
+.home-hero-copy > p:not(.home-eyebrow) { color: #b3b3aa; font-size: clamp(16px, 1.6vw, 21px); line-height: 1.55; margin-block: 20px; max-width: 440px; }
 .home-hero-image { position: relative; aspect-ratio: 1.55; }
-.home-primary { display: inline-flex; align-items: center; justify-content: center; gap: 24px; min-height: 48px; padding: 12px 24px; background: #163d68; color: white; border-radius: 8px; font-weight: 700; }
-.home-primary:hover { background: #0c2949; }
-.home-calculator { border: 1px solid #cdddF2; border-radius: 16px; background: transparent; box-shadow: 0 10px 30px #16396308; }
+.home-primary { display: inline-flex; align-items: center; justify-content: center; gap: 24px; min-height: 48px; padding: 12px 24px; background: #e85d1a; color: white; border-radius: 8px; font-weight: 700; }
+.home-primary:hover { background: #ff7a3d; }
+.home-calculator { border: 1px solid #383838; border-radius: 16px; background: #181818; box-shadow: 0 10px 30px #00000030; }
 .home-calculator #calculator { padding: 24px; scroll-margin-top: 24px; }
-.home-calculator #calculator > p:first-child { font-size: clamp(19px, 2vw, 26px); text-transform: none; letter-spacing: -.02em; color: #082252; }
-.home-page input:not([type=checkbox]):not([type=radio]), .home-page select, .home-page textarea { background: white; min-width: 0; font-size: 16px; }
+.home-calculator #calculator > p:first-child { font-size: clamp(19px, 2vw, 26px); text-transform: none; letter-spacing: -.02em; color: #f0ede8; }
+.home-page input:not([type=checkbox]):not([type=radio]), .home-page select, .home-page textarea { background: #181818; min-width: 0; font-size: 16px; }
 .home-page input:not([type=checkbox]):not([type=radio]), .home-page select { min-height: 48px; }
 .home-calculator button { min-height: 44px; }
 .home-calculator .service-tabs button,
 .home-calculator .service-tabs a { transition: background-color .15s, border-color .15s, transform .15s; }
 .home-calculator .service-tabs button:hover,
-.home-calculator .service-tabs a:hover { background: #f1f5f9; border-color: #94a3b8; transform: translateY(-1px); }
-.home-calculator .service-tabs button[aria-pressed=true] { background: #fff; border-color: #94a3b8; color: #0f172a; }
-.home-calculator .calculate-price-button { background: #334155; color: #fff; border-color: #334155; }
+.home-calculator .service-tabs a:hover { background: #212121; border-color: #66665f; transform: translateY(-1px); }
+.home-calculator .service-tabs button[aria-pressed=true] { background: #181818; border-color: #66665f; color: #f0ede8; }
+.home-calculator .calculate-price-button { background: #e85d1a; color: #fff; border-color: #e85d1a; }
 .home-services { padding-block: 48px; }
 .home-service-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: 22px; }
-.home-service-card { display: flex; flex-direction: column; min-width: 0; border: 1px solid #d6e3f4; border-radius: 10px; overflow: hidden; background: white; transition: box-shadow .2s, border-color .2s; }
-.home-service-card:hover { border-color: #7aa7e8; box-shadow: 0 8px 24px #183a6510; }
-.home-service-image { position: relative; aspect-ratio: 1.9; background: #edf5fc; }
+.home-service-card { display: flex; flex-direction: column; min-width: 0; border: 1px solid #383838; border-radius: 10px; overflow: hidden; background: #181818; transition: box-shadow .2s, border-color .2s; }
+.home-service-card:hover { border-color: #e85d1a; box-shadow: 0 8px 24px #00000040; }
+.home-service-image { position: relative; aspect-ratio: 1.9; background: #212121; }
 .home-service-image img { object-position: center 45%; }
 .home-service-copy { display: flex; flex: 1; flex-direction: column; align-items: flex-start; padding: 18px 20px; }
 .home-service-copy h3 { font-size: 18px; font-weight: 750; overflow-wrap: anywhere; }
-.home-service-copy p { color: #466185; line-height: 1.5; margin-block: 8px 14px; }
-.home-card-link { margin-top: auto; color: #0056ca; font-weight: 650; text-decoration: underline; text-underline-offset: 4px; }
-.home-fleet { background: #eaf4ff; padding-block: 24px; }
+.home-service-copy p { color: #b3b3aa; line-height: 1.5; margin-block: 8px 14px; }
+.home-card-link { margin-top: auto; color: #e85d1a; font-weight: 650; text-decoration: underline; text-underline-offset: 4px; }
+.home-fleet { background: #161616; padding-block: 24px; }
 .home-fleet-grid { display: grid; grid-template-columns: 1fr 1fr .85fr; gap: 24px; align-items: center; }
-.home-fleet p { margin-top: 16px; line-height: 1.6; color: #466185; }
+.home-fleet p { margin-top: 16px; line-height: 1.6; color: #b3b3aa; }
 .home-fleet-image { position: relative; aspect-ratio: 1.3; }
 .home-fleet-grid > div:last-child { margin: 0; padding: 0; }
 .home-fleet-grid > div:last-child > div { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-.home-fleet-grid > div:last-child > div > div { background: white; min-height: 85px; border-color: #cddff5; }
+.home-fleet-grid > div:last-child > div > div { background: #181818; min-height: 85px; border-color: #383838; }
 .home-fleet-grid > div:last-child span { font-size: 14px; }
 .home-fleet-grid > div:last-child span.font-bold { font-size: 20px; }
-.home-quote { padding-block: 36px; scroll-margin-top: 24px; background: #fff; }
+.home-quote { padding-block: 36px; scroll-margin-top: 24px; background: #181818; }
 .home-container.home-quote { width: 100%; padding-inline: max(24px, calc((100% - 1200px) / 2)); }
 .home-quote > div, .home-quote > section { padding-inline: 0; }
-#quote button[type="submit"] { background: #ffffff; color: #0f172a; }
-.home-page :is(input, select, textarea):focus-visible { outline: 3px solid #2563eb; outline-offset: 2px; }
+#quote button[type="submit"] { background: #e85d1a; color: #ffffff; }
+.home-page :is(input, select, textarea):focus-visible { outline: 3px solid #e85d1a; outline-offset: 2px; }
 @media (min-width: 640px) and (max-width: 1023px) {
   .home-page header > div { padding-inline: 0; }
   .home-page header img { width: 120px; }
@@ -434,50 +434,287 @@ button:focus-visible {
 }
 
 /* Shared finishing touches for the public booking flow. */
-.calculate-price-button { background: #163d68; color: #fff; border-color: #163d68; min-height: 48px; transition: background-color .18s, box-shadow .18s; }
-.calculate-price-button:hover:not(:disabled), .home-calculator .calculate-price-button:hover:not(:disabled) { background: #0c2949; border-color: #0c2949; box-shadow: 0 4px 12px #163d681a; }
+.calculate-price-button { background: #e85d1a; color: #fff; border-color: #e85d1a; min-height: 48px; transition: background-color .18s, box-shadow .18s; }
+.calculate-price-button:hover:not(:disabled), .home-calculator .calculate-price-button:hover:not(:disabled) { background: #ff7a3d; border-color: #ff7a3d; box-shadow: 0 4px 12px #e85d1a26; }
 .home-primary { transition: background-color .18s, box-shadow .18s; }
 .home-service-card:focus-visible { outline-offset: 4px; }
-.home-calculator input:not([type=checkbox]):not([type=radio]), .home-quote input, .home-quote textarea, .home-quote select { border-color: #c3d2e3; border-radius: 10px; }
-.home-calculator, .home-service-card { border-color: #d3dfed; }
-.booking-calendar { border-color: #d0dce9; background: #fff; }
+.home-calculator input:not([type=checkbox]):not([type=radio]), .home-quote input, .home-quote textarea, .home-quote select { border-color: #383838; border-radius: 10px; }
+.home-calculator, .home-service-card { border-color: #383838; }
+.booking-calendar { border-color: #383838; background: #181818; }
 .booking-calendar button:disabled { opacity: .45; cursor: not-allowed; }
-.booking-calendar button[aria-pressed=true], .home-calculator .booking-calendar button[aria-pressed=true] { color: #163d68; background: #eaf1f9; border-color: #163d68; box-shadow: inset 0 0 0 1px #163d68; }
+.booking-calendar button[aria-pressed=true], .home-calculator .booking-calendar button[aria-pressed=true] { color: #e85d1a; background: #212121; border-color: #e85d1a; box-shadow: inset 0 0 0 1px #e85d1a; }
 .booking-period { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px; margin-block: 8px 12px; }
-.booking-period > span { order: -1; width: 100%; text-align: center; text-transform: capitalize; color: #334e6b; font-size: 14px; font-weight: 650; }
-.booking-period button { display: inline-flex; align-items: center; justify-content: center; gap: 3px; min-height: 44px; border: 0; border-radius: 8px; padding: 6px 8px; color: #163d68; font-size: 13px; font-weight: 600; }
-.booking-period button:hover:not(:disabled) { background: #edf3fa; }
+.booking-period > span { order: -1; width: 100%; text-align: center; text-transform: capitalize; color: #f0ede8; font-size: 14px; font-weight: 650; }
+.booking-period button { display: inline-flex; align-items: center; justify-content: center; gap: 3px; min-height: 44px; border: 0; border-radius: 8px; padding: 6px 8px; color: #e85d1a; font-size: 13px; font-weight: 600; }
+.booking-period button:hover:not(:disabled) { background: #212121; }
 .booking-days { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
-.booking-days button { display: flex; flex-direction: column; align-items: center; gap: 5px; min-width: 0; padding: 14px 6px; background: white; border: 1px solid #ccd9e7; border-radius: 12px; color: #334e6b; }
+.booking-days button { display: flex; flex-direction: column; align-items: center; gap: 5px; min-width: 0; padding: 14px 6px; background: #181818; border: 1px solid #383838; border-radius: 12px; color: #f0ede8; }
 .booking-days button > span { font-size: 13px; text-transform: capitalize; }
 .booking-days strong { font-size: 24px; line-height: 1.2; }
 .booking-days small { font-size: 11px; }
 .booking-time { margin-top: 18px; }
-.booking-time label { display: flex; align-items: center; gap: 7px; font-size: 14px; font-weight: 650; color: #163d68; }
-.booking-time > p { margin-block: 6px 10px; font-size: 13px; color: #52677e; text-transform: capitalize; }
-.booking-time select { width: 100%; min-height: 50px; padding: 12px; border: 1px solid #b9cbe0; border-radius: 10px; background: #fff; color: #163d68; font: inherit; font-size: 16px; }
-.booking-time .booking-confirmation { background: #edf4fb; border-radius: 8px; padding: 10px; line-height: 1.6; text-transform: none; }
-.booking-hint { margin-top: 12px; font-size: 12px; line-height: 1.6; color: #52677e; }
-.booking-time select:focus-visible { outline: 3px solid #2563eb; outline-offset: 2px; }
+.booking-time label { display: flex; align-items: center; gap: 7px; font-size: 14px; font-weight: 650; color: #e85d1a; }
+.booking-time > p { margin-block: 6px 10px; font-size: 13px; color: #b3b3aa; text-transform: capitalize; }
+.booking-time select { width: 100%; min-height: 50px; padding: 12px; border: 1px solid #383838; border-radius: 10px; background: #181818; color: #e85d1a; font: inherit; font-size: 16px; }
+.booking-time .booking-confirmation { background: #212121; border-radius: 8px; padding: 10px; line-height: 1.6; text-transform: none; }
+.booking-hint { margin-top: 12px; font-size: 12px; line-height: 1.6; color: #b3b3aa; }
+.booking-time select:focus-visible { outline: 3px solid #e85d1a; outline-offset: 2px; }
 
-.service-page { background: #f5f9fe; }
-.service-page h1, .service-page h2, .service-page h3 { color: #082252; }
+.service-page { background: #161616; }
+.service-page h1, .service-page h2, .service-page h3 { color: #f0ede8; }
 .service-page > div > .pointer-events-none { opacity: .12; }
-.service-page section.rounded-2xl, .service-page section > .rounded-2xl, .service-page section a.rounded-2xl { background-color: #fffffff2; border-color: #d3dfed; box-shadow: 0 3px 12px #163d6808; }
-.service-page a[href="/#quote"], .service-page button[type="submit"] { background: #163d68; color: #fff; border-color: #163d68; }
-.service-page a[href="/#quote"]:hover, .service-page button[type="submit"]:hover:not(:disabled) { background: #0c2949; }
-.service-page input:not([type="checkbox"]):not([type="radio"]), .service-page select, .service-page textarea { font-size: 16px; border-color: #c3d2e3; background: #fff; }
+.service-page section.rounded-2xl, .service-page section > .rounded-2xl, .service-page section a.rounded-2xl { background-color: #181818; border-color: #383838; box-shadow: 0 3px 12px #00000030; }
+.service-page a[href="/#quote"], .service-page button[type="submit"] { background: #e85d1a; color: #fff; border-color: #e85d1a; }
+.service-page a[href="/#quote"]:hover, .service-page button[type="submit"]:hover:not(:disabled) { background: #ff7a3d; }
+.service-page input:not([type="checkbox"]):not([type="radio"]), .service-page select, .service-page textarea { font-size: 16px; border-color: #383838; background: #181818; }
 .service-page input:not([type="checkbox"]):not([type="radio"]), .service-page select { min-height: 48px; }
 .btn:not(.btn--outline-light), .btn:not(.btn--outline-light):hover { filter: none; }
-.btn--primary { background: #163d68; }
-.btn--primary:hover { background: #0c2949; }
+.btn--primary { background: #e85d1a; }
+.btn--primary:hover { background: #ff7a3d; }
 
-.public-area { background: #f5f9fe; }
+.public-area { background: #161616; }
 .public-area > div > .pointer-events-none { opacity: .12; }
-.public-area h2, .public-area h3 { color: #082252; }
-.public-area a.group { background: #fff; border: 1px solid #d3dfed; box-shadow: 0 3px 12px #163d6808; }
-.public-area .area-order-button { background: #163d68; color: #fff; }
-.public-area .area-order-button:hover { background: #0c2949; }
+.public-area h2, .public-area h3 { color: #f0ede8; }
+.public-area a.group { background: #181818; border: 1px solid #383838; box-shadow: 0 3px 12px #00000030; }
+.public-area .area-order-button { background: #e85d1a; color: #fff; }
+.public-area .area-order-button:hover { background: #ff7a3d; }
 
 .home-helper { padding-bottom: 40px; }
 .home-helper .home-service-copy { padding: clamp(20px, 4vw, 36px); }
+
+/* MP-Logistiikka palette: charcoal surfaces, warm white text, orange actions. */
+header a[href$="#quote"] { background-color: var(--accent); border-color: var(--accent); color: #fff; }
+header a[href$="#quote"]:hover, #quote button[type="submit"]:hover:not(:disabled) { background-color: #ff7a3d; border-color: #ff7a3d; }
+
+/* Match utility-based public components to the same dark palette. */
+:is(.home-page, .service-page, .public-area) { color-scheme: dark; }
+:is(.home-page, .service-page, .public-area) [class*="text-slate-"] { color: #b3b3aa; }
+:is(.home-page, .service-page, .public-area) [class*="border-slate-"] { border-color: #383838; }
+:is(.home-page, .service-page, .public-area) [class*="bg-white"] { background-color: #181818; }
+:is(.home-page, .service-page, .public-area) header { background-color: #111111; }
+:is(.home-page, .service-page, .public-area) header [class*="text-slate-"] { color: #f0ede8; }
+:is(.home-page, .service-page, .public-area) header a[href$="#quote"],
+.home-primary, .calculate-price-button, .home-calculator .calculate-price-button,
+#quote button[type="submit"], .btn--primary, .public-area .area-order-button,
+.service-page a[href="/#quote"], .service-page button[type="submit"] { color: #0a0a0a; }
+:is(.home-page, .service-page, .public-area) header a[href$="#quote"] { background-color: #e85d1a; border-color: #e85d1a; }
+:is(.home-page, .service-page, .public-area) header a[href$="#quote"]:hover { background-color: #ff7a3d; }
+:is(.home-page, .service-page, .public-area) :is(input, select, textarea) { color: #f0ede8; background-color: #181818; }
+:is(.home-page, .service-page, .public-area) :is(input, textarea)::placeholder { color: #aaa99f; }
+:is(.home-page, .service-page, .public-area) footer a:hover { color: #ff7a3d; }
+
+/* Calculator: MP-Logistiikka surfaces, selected states and readable values. */
+.home-page .home-calculator { background: #181818; border-color: #383838; }
+.home-page .home-calculator :is(input:not([type=checkbox]):not([type=radio]), select, textarea) { background: #212121; color: #f0ede8; border-color: #484842; }
+.home-page .home-calculator [class*="text-slate-9"],
+.home-page .home-calculator [class*="text-slate-8"],
+.home-page .home-calculator .booking-calendar button { color: #f0ede8; }
+.home-page .home-calculator .booking-calendar { background: #111111; border-color: #383838; }
+.home-page .home-calculator .booking-calendar button[aria-pressed=true] { background: #e85d1a26; border-color: #e85d1a; color: #ff7a3d; }
+.home-page .home-calculator .service-tabs button[aria-pressed=true] { background: #181818; border-color: #e85d1a; color: #f0ede8; }
+.home-page .home-calculator .booking-calendar button[aria-pressed=true] span { color: #ff7a3d; }
+.home-page .home-calculator .service-tabs :is(button,a):hover,
+.home-page .home-calculator .booking-calendar button:hover:not(:disabled) { background-color: #212121; border-color: #e85d1a; }
+.home-page .home-calculator .calculate-price-button { background: #e85d1a; border-color: #e85d1a; color: #0a0a0a; }
+.home-page .home-calculator .calculate-price-button:hover:not(:disabled) { background: #ff7a3d; border-color: #ff7a3d; }
+.home-page .home-calculator input { accent-color: #e85d1a; }
+.home-page header a[aria-label="Etusivu"] > img { background-color: transparent; }
+.home-page .home-calculator [class*="bg-slate-100"] { background-color: #212121; }
+
+/* Header shares the page surface, including the inner navigation wrapper. */
+:is(.home-page, .service-page, .public-area) header,
+:is(.home-page, .service-page, .public-area) header > div { background-color: #161616; background-image: none; }
+:is(.home-page, .service-page, .public-area) header[class],
+:is(.home-page, .service-page, .public-area) header[class] > div[class] { background: #161616; }
+
+/* Cards share the page background; form fields and actions keep their contrast. */
+.home-page .home-service-card,
+.home-page .home-service-image,
+.home-page .home-calculator,
+.home-page .home-quote,
+.home-page .home-fleet-grid > div:last-child > div > div,
+.service-page section.rounded-2xl,
+.service-page section > .rounded-2xl,
+.service-page section a.rounded-2xl,
+.public-area a.group,
+.area-service-card,
+.area-stat { background-color: #161616; }
+
+/* Hide outer card frames without changing their dimensions or focus outlines. */
+.home-page .home-service-card,
+.home-page .home-service-card:hover,
+.home-page .home-calculator,
+.home-page .home-fleet-grid > div:last-child > div > div,
+.service-page section.rounded-2xl,
+.service-page section > .rounded-2xl,
+.service-page section a.rounded-2xl,
+.public-area a.group,
+.area-service-card,
+.area-service-card:hover,
+.area-stat { border-color: transparent; box-shadow: none; }
+
+/* Area pages: transparent navigation and cards over the page background. */
+.public-area header[class],
+.public-area header[class] > div[class],
+.public-area a.group[class],
+.public-area a.group[class]:hover,
+.public-area div.rounded-2xl[class],
+.public-area a.rounded-full[class] { background-color: transparent; background-image: none; box-shadow: none; }
+.public-area .area-order-button[class] { background-color: #e85d1a; color: #0a0a0a; }
+.public-area .area-order-button[class]:hover { background-color: #ff7a3d; }
+
+/* Soft charcoal haze inspired by the translucent area-page image overlay. */
+.home-page {
+  --surface-panel: transparent;
+  background: linear-gradient(180deg, #30302f 0%, #292928 100%);
+}
+.home-page header[class],
+.home-page header[class] > div[class],
+.home-page .home-service-card,
+.home-page .home-service-image,
+.home-page .home-calculator,
+.home-page .home-quote,
+.home-page .home-fleet,
+.home-page .home-fleet-grid > div:last-child > div > div,
+.home-page footer { background-color: transparent; background-image: none; }
+
+/* Let the homepage background show through every calculator panel. */
+.home-page .home-calculator,
+.home-page .home-calculator #calculator,
+.home-page .home-calculator .booking-calendar,
+.home-page .home-calculator .service-tabs :is(button,a),
+.home-page .home-calculator .service-tabs button[aria-pressed=true] {
+  background-color: transparent;
+  background-image: none;
+}
+
+/* Pickup and delivery fields blend into the calculator surface. */
+.home-page #calculator input[data-testid="pickup-address-input"],
+.home-page #calculator input[data-testid="delivery-address-input"] { background-color: transparent; }
+
+/* Area-page accents and transparent location/social links. */
+.public-area .rounded-full[class*="bg-white"],
+.public-area footer a[class*="bg-white"],
+.public-area footer a[class*="bg-white"]:hover {
+  background-color: transparent;
+  background-image: none;
+  box-shadow: none;
+}
+.public-area header nav a[class~="text-blue-600"] { color: #e85d1a; }
+.public-area header nav a[class*="border-blue-"] { border-color: #e85d1a; }
+
+/* Keep secondary header actions readable on hover, press and keyboard focus. */
+:is(.home-page, .service-page, .public-area) header :is(a[href="/yritysasiakkaat"], a[href^="tel:"], button[data-testid="language-toggle"], button[aria-label="Vaihda kieli"]) {
+  color: #f0ede8;
+  background-color: transparent;
+}
+:is(.home-page, .service-page, .public-area) header :is(a[href="/yritysasiakkaat"], a[href^="tel:"], button[data-testid="language-toggle"], button[aria-label="Vaihda kieli"]):is(:hover, :active, :focus-visible) {
+  color: #f0ede8;
+  background-color: #383837;
+  border-color: #77776f;
+}
+
+/* Shared blue for section labels, matching the quote and business pages. */
+:root { --heading-accent: #8fcaff; }
+:is(.home-page, .service-page, .public-area) .uppercase[class*="text-blue-"],
+:is(.home-page, .service-page, .public-area) :is(p,div).uppercase[class*="text-blue-"] svg,
+.home-eyebrow, .area-label, .area-hero__tag { color: var(--heading-accent); }
+
+/* Header states are consistent on every route, including the mobile menu. */
+.home-page .home-eyebrow { color: #f0ede8; }
+:root .site-header :is(a,button)[class]:not([href$="#quote"]) { color: #f0ede8; background-color: transparent; }
+:root .site-header :is(a,button)[class]:not([href$="#quote"]):not([aria-label="Etusivu"]):is(:hover,:active,:focus-visible) { color: #f0ede8; background-color: #383837; }
+:root .site-header a[class][href$="#quote"] { color: #0a0a0a; background-color: #e85d1a; border-color: #e85d1a; }
+:root .site-header a[class][href$="#quote"]:is(:hover,:active,:focus-visible) { color: #0a0a0a; background-color: #ff7a3d; border-color: #ff7a3d; }
+:root .site-header #mobile-navigation { background-color: #292928; }
+
+/* Business-page cards reveal the existing page background. */
+.service-page section.business-card[class],
+.service-page section.business-card #quote { background-color: transparent; background-image: none; }
+
+/* Transparent business-page navigation and footer surfaces. */
+.service-page.business-page header[class],
+.service-page.business-page header[class] > div[class],
+.service-page.business-page footer[class] { background-color: transparent; background-image: none; }
+
+/* Business-page social links share the transparent footer surface. */
+.service-page.business-page footer a[class*="bg-white"],
+.service-page.business-page footer a[class*="bg-white"]:hover {
+  background-color: transparent;
+  background-image: none;
+  box-shadow: none;
+}
+
+/* Quiet brand lighting: static gradients keep text and transparent surfaces clear. */
+:is(.home-page, .service-page, .public-area) {
+  background-color: #292928;
+  background-image:
+    radial-gradient(ellipse 85vw 650px at 100% 120px, rgba(44, 112, 164, .16), transparent 72%),
+    radial-gradient(ellipse 65vw 700px at 0% 950px, rgba(232, 93, 26, .10), transparent 72%),
+    radial-gradient(ellipse 75vw 700px at 100% 2200px, rgba(44, 112, 164, .10), transparent 74%),
+    linear-gradient(180deg, #30302f 0%, #292928 100%);
+}
+/* Separate form controls gently from the illuminated page surface. */
+:is(.home-page, .service-page, .public-area) :is(input,select,textarea):focus-visible {
+  outline-color: #ff7a3d;
+  box-shadow: 0 0 0 4px rgba(232, 93, 26, .12);
+}
+.home-page .home-calculator .calculate-price-button,
+:root .site-header a[class][href$="#quote"] {
+  box-shadow: 0 3px 16px rgba(232, 93, 26, .14);
+}
+.home-page .home-calculator .calculate-price-button:hover:not(:disabled),
+:root .site-header a[class][href$="#quote"]:hover {
+  box-shadow: 0 4px 22px rgba(232, 93, 26, .24);
+}
+
+/* Lightweight service-card feedback without shifting the layout. */
+.home-service-image { overflow: hidden; }
+.home-service-image img { transition: transform .2s ease, filter .2s ease; }
+.home-card-link > span { display: inline-block; transition: transform .2s ease; }
+@media (hover: hover) and (pointer: fine) {
+  .home-service-card:hover .home-service-image img { transform: scale(1.02); filter: brightness(1.06); }
+  .home-service-card:hover .home-card-link > span { transform: translateX(4px); }
+}
+.home-service-card:focus-visible .home-service-image img { transform: scale(1.02); filter: brightness(1.06); }
+.home-service-card:focus-visible .home-card-link > span { transform: translateX(4px); }
+@media (prefers-reduced-motion: reduce) {
+  .home-service-image img, .home-card-link > span { transition: none; }
+  .home-service-card:is(:hover,:focus-visible) .home-service-image img,
+  .home-service-card:is(:hover,:focus-visible) .home-card-link > span { transform: none; }
+}
+
+/* Soft light behind both homepage vans, contained below the image layer. */
+.home-hero-image, .home-fleet-image { isolation: isolate; }
+:is(.home-hero-image, .home-fleet-image)::before {
+  content: "";
+  position: absolute;
+  inset: 8% -2%;
+  mask-image: radial-gradient(ellipse closest-side, #000 30%, transparent 100%);
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 35% 45%, rgba(75, 155, 218, .27), transparent 64%),
+    radial-gradient(ellipse at 72% 60%, rgba(232, 93, 26, .19), transparent 64%);
+  z-index: 0;
+}
+:is(.home-hero-image, .home-fleet-image) img { z-index: 1; }
+
+/* Hairline section dividers fade into the transparent page surface. */
+.home-page :is(.home-services, .home-helper, .home-fleet, .home-quote) { position: relative; }
+.home-page :is(.home-services, .home-helper, .home-fleet, .home-quote)::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(calc(100% - 48px), 1200px);
+  height: 1px;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent 0%, rgba(143, 202, 255, .28) 35%, rgba(232, 93, 26, .30) 65%, transparent 100%);
+}
+
+/* Final shared details: consistent actions and transparent supporting surfaces. */
+:is(.home-page, .service-page) .helper-quote-button { background-color: #e85d1a; color: #0a0a0a; transition: background-color .2s ease; }
+:is(.home-page, .service-page) .helper-quote-button:hover { background-color: #ff7a3d; color: #0a0a0a; }
+.service-page.business-page .business-card li[class*="bg-white"],
+.home-page footer a[class*="bg-white"] { background-color: transparent; box-shadow: none; }

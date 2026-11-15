@@ -64,7 +64,7 @@ export function SiteHeader({
   }, [pathname]);
 
   return (
-    <header className={`relative z-50 w-full pt-0 pb-3 sm:px-5 sm:pt-0 sm:pb-3 lg:px-8 ${forceTransparent ? "bg-transparent" : opaque ? "bg-white" : "bg-white md:bg-transparent"}`}>
+    <header className={`site-header relative z-50 w-full pt-0 pb-3 sm:px-5 sm:pt-0 sm:pb-3 lg:px-8 ${forceTransparent ? "bg-transparent" : opaque ? "bg-white" : "bg-white md:bg-transparent"}`}>
       <div className={`w-full rounded-none sm:rounded-2xl px-0 pt-2 pb-3 transition-all duration-200 sm:px-6 sm:py-3.5 ${noShadow ? "shadow-none" : ""} ${
         scrolled
           ? forceTransparent
@@ -91,7 +91,7 @@ export function SiteHeader({
             }}
           >
             <Image
-              src="/images/pakuvie_logo.png"
+              src="/images/pakuvie-logo-dark.png"
               alt="Pakuvie"
               width={160}
               height={80}

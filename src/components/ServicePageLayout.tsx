@@ -11,6 +11,7 @@ export default function ServicePageLayout({
   secondaryDescription,
   children,
   label,
+  className = "",
 }: {
   title: string;
   description: string;
@@ -20,13 +21,16 @@ export default function ServicePageLayout({
   // Hero-osion yläotsikko. Oletuksena "Palvelu", mutta esim. yritysasiakassivu
   // puhuttelee kävijää omalla otsikollaan.
   label?: string;
+  className?: string;
 }) {
   const { t } = useLanguage();
+  const isBusinessPage = className.split(" ").includes("business-page");
   return (
-    <main className="service-page min-h-screen overflow-x-clip bg-[#f5f6f8] text-slate-900">
-      <SiteHeader opaque noShadow />
+    <main className={`service-page min-h-screen overflow-x-clip bg-[#f5f6f8] text-slate-900 ${className}`}>
+      {!isBusinessPage && <SiteHeader opaque noShadow />}
 
       <div className="relative w-full min-h-80 overflow-hidden sm:min-h-125 md:min-h-150 lg:min-h-175 xl:min-h-[820px] 2xl:min-h-[920px]">
+        {isBusinessPage && <SiteHeader forceTransparent noShadow />}
         <div className="pointer-events-none absolute inset-0 z-0">
           <div className="relative h-[72%] w-full overflow-hidden">
             <Image
@@ -62,9 +66,10 @@ export default function ServicePageLayout({
         <section className="relative z-10 mx-auto max-w-7xl space-y-8 px-4 pb-12 sm:px-6 lg:space-y-10 lg:px-8 lg:pb-16">
           {children}
         </section>
+        {isBusinessPage && <SiteFooter className="relative z-10 bg-transparent" />}
       </div>
 
-      <SiteFooter />
+      {!isBusinessPage && <SiteFooter />}
     </main>
   );
 }

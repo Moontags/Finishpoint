@@ -22,8 +22,8 @@ export const metadata: Metadata = {
 
 export default function AlueetPage() {
   return (
-    <>
-      <SiteHeader opaque />
+    <div className="public-area">
+      <SiteHeader forceTransparent noShadow />
       <main className="min-h-screen overflow-x-clip bg-[#f5f6f8]">
         <div className="relative w-full min-h-80 overflow-hidden sm:min-h-125 md:min-h-150 lg:min-h-175 xl:min-h-[820px] 2xl:min-h-[920px]">
           <div className="pointer-events-none absolute inset-0 z-0">
@@ -108,6 +108,6 @@ export default function AlueetPage() {
           <SiteFooter className="relative z-10 bg-transparent" />
         </div>
       </main>
-    </>
+    </div>
   );
 }

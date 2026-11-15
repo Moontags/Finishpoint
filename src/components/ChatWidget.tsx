@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import { MessageCircle, X } from "lucide-react";
 
-const BUTTON_COLOR = "#0C447C";
+const BUTTON_COLOR = "#E85D1A";
 
 const initialQuickReplies = [
   { fi: "Mitä maksaa kuljetus?", en: "What does transport cost?" },
@@ -138,7 +138,7 @@ export default function ChatWidget() {
           height: 56,
           borderRadius: '50%',
           background: BUTTON_COLOR,
-          color: '#fff',
+          color: '#0a0a0a',
           boxShadow: '0 2px 12px rgba(0,0,0,0.18)',
           zIndex: 1000,
           border: 'none',
@@ -165,7 +165,7 @@ export default function ChatWidget() {
             height: 520,
             maxHeight: 'calc(100vh - 100px)',
             borderRadius: 18,
-            background: '#fff',
+            background: '#181818',
             boxShadow: '0 4px 32px rgba(0,0,0,0.18)',
             zIndex: 1001,
             display: 'flex',
@@ -177,27 +177,27 @@ export default function ChatWidget() {
           <div style={{display:'flex',alignItems:'center',justifyContent:'space-between',padding:'18px 20px 12px 20px',borderBottom:'1px solid #e5e7eb'}}>
             <span style={{fontWeight:700,fontSize:18,color:BUTTON_COLOR}}>Pakuvie Asiakaspalvelu</span>
             <div style={{display:'flex',gap:8}}>
-              <button onClick={toggleLang} style={{fontSize:13,padding:'2px 8px',borderRadius:6,border:'1px solid #e5e7eb',background:'#f5f6f8',color:BUTTON_COLOR}}>{language==='fi'?'EN':'FI'}</button>
-              <button aria-label="Sulje chat" data-testid="chat-close" onClick={()=>setOpen(false)} style={{background:'none',border:'none',fontSize:24,color:'#6b7a8d',marginLeft:8,cursor:'pointer'}}><X size={24}/></button>
+              <button onClick={toggleLang} style={{fontSize:13,padding:'2px 8px',borderRadius:6,border:'1px solid #e5e7eb',background:'#111111',color:BUTTON_COLOR}}>{language==='fi'?'EN':'FI'}</button>
+              <button aria-label="Sulje chat" data-testid="chat-close" onClick={()=>setOpen(false)} style={{background:'none',border:'none',fontSize:24,color:'#b3b3aa',marginLeft:8,cursor:'pointer'}}><X size={24}/></button>
             </div>
           </div>
           {/* Messages */}
-          <div ref={chatPanelRef} style={{flex:1,overflowY:'auto',padding:20,background:'#f5f6f8'}}>
+          <div ref={chatPanelRef} style={{flex:1,overflowY:'auto',padding:20,background:'#111111'}}>
             {messages.length === 0 && (
               <div style={{marginBottom:16}}>
                 {initialQuickReplies.map(q => (
-                  <button key={q.fi} onClick={()=>handleQuickReply(q[language])} style={{margin:'0 8px 8px 0',padding:'8px 14px',borderRadius:16,border:'1px solid #e5e7eb',background:'#fff',color:BUTTON_COLOR,fontSize:14,cursor:'pointer'}}>{q[language]}</button>
+                  <button key={q.fi} onClick={()=>handleQuickReply(q[language])} style={{margin:'0 8px 8px 0',padding:'8px 14px',borderRadius:16,border:'1px solid #e5e7eb',background:'#181818',color:BUTTON_COLOR,fontSize:14,cursor:'pointer'}}>{q[language]}</button>
                 ))}
               </div>
             )}
             {messages.map((m,i) => (
               <div key={i} style={{marginBottom:12,display:'flex',justifyContent:m.role==='user'?'flex-end':'flex-start'}}>
-                <div style={{background:m.role==='user'?BUTTON_COLOR:'#fff',color:m.role==='user'?'#fff':'#222',borderRadius:14,padding:'10px 16px',maxWidth:260,boxShadow:m.role==='user'?'none':'0 1px 4px rgba(0,0,0,0.04)'}}>{m.content}</div>
+                <div style={{background:m.role==='user'?BUTTON_COLOR:'#181818',color:m.role==='user'?'#0a0a0a':'#f0ede8',borderRadius:14,padding:'10px 16px',maxWidth:260,boxShadow:m.role==='user'?'none':'0 1px 4px rgba(0,0,0,0.04)'}}>{m.content}</div>
               </div>
             ))}
             {loading && (
               <div style={{marginBottom:12,display:'flex',justifyContent:'flex-start'}}>
-                <div style={{background:'#fff',color:'#222',borderRadius:14,padding:'10px 16px',maxWidth:260,boxShadow:'0 1px 4px rgba(0,0,0,0.04)'}}>
+                <div style={{background:'#181818',color:'#f0ede8',borderRadius:14,padding:'10px 16px',maxWidth:260,boxShadow:'0 1px 4px rgba(0,0,0,0.04)'}}>
                   <span className="animate-pulse">...
                   </span>
                 </div>
@@ -205,9 +205,9 @@ export default function ChatWidget() {
             )}
           </div>
           {/* Input */}
-          <form onSubmit={e=>{e.preventDefault();if(input.trim())sendMessage(input.trim());}} style={{display:'flex',alignItems:'center',padding:16,borderTop:'1px solid #e5e7eb',background:'#fff'}}>
+          <form onSubmit={e=>{e.preventDefault();if(input.trim())sendMessage(input.trim());}} style={{display:'flex',alignItems:'center',padding:16,borderTop:'1px solid #e5e7eb',background:'#181818'}}>
             {showAutofill && (
-              <button type="button" onClick={handleAutofill} style={{marginRight:8,padding:'6px 12px',borderRadius:8,background:BUTTON_COLOR,color:'#fff',border:'none',fontWeight:600,fontSize:14}}>Täytä lomake automaattisesti</button>
+              <button type="button" onClick={handleAutofill} style={{marginRight:8,padding:'6px 12px',borderRadius:8,background:BUTTON_COLOR,color:'#0a0a0a',border:'none',fontWeight:600,fontSize:14}}>Täytä lomake automaattisesti</button>
             )}
             <input
               value={input}
@@ -216,7 +216,7 @@ export default function ChatWidget() {
               style={{flex:1,padding:'10px 14px',borderRadius:8,border:'1px solid #e5e7eb',fontSize:15,marginRight:8}}
               disabled={loading}
             />
-            <button type="submit" disabled={loading||!input.trim()} style={{background:BUTTON_COLOR,color:'#fff',border:'none',borderRadius:8,padding:'8px 16px',fontWeight:600,fontSize:15,cursor:loading?'not-allowed':'pointer'}}>Lähetä</button>
+            <button type="submit" disabled={loading||!input.trim()} style={{background:BUTTON_COLOR,color:'#0a0a0a',border:'none',borderRadius:8,padding:'8px 16px',fontWeight:600,fontSize:15,cursor:loading?'not-allowed':'pointer'}}>Lähetä</button>
           </form>
         </div>
       )}

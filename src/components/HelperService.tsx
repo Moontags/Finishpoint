@@ -17,7 +17,7 @@ export function HelperService({ home = false }: { home?: boolean }) {
           <p className="text-lg font-bold">{apumiesPriceSummary(english)}</p>
           <p>{apumiesPriceTerms(english)}</p>
           <div className="flex w-full flex-col gap-3 sm:flex-row sm:items-center">
-            <Link href={`/${siteCta.quoteSectionHref}`} className="inline-flex min-h-11 items-center justify-center rounded-xl bg-slate-700 px-6 py-3 font-bold text-white hover:bg-slate-800">
+            <Link href={`/${siteCta.quoteSectionHref}`} className="inline-flex min-h-11 items-center justify-center rounded-xl helper-quote-button px-6 py-3 font-bold text-white">
               {english ? "Request a quote" : siteCta.requestQuoteLabel}
             </Link>
             {home ? <Link href="/muutot#apumies" className="home-card-link inline-flex min-h-11 items-center">{english ? "Learn more" : "Lue lisää"} →</Link> : null}
