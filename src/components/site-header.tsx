@@ -11,25 +11,15 @@ import { areas } from "@/lib/areas";
 import { siteContact, siteCta } from "@/lib/site-config";
 
 export function SiteHeader({
-  opaque = false,
   noShadow = false,
-  forceTransparent = false,
 }: {
   opaque?: boolean;
   noShadow?: boolean;
   forceTransparent?: boolean;
 }) {
   const pathname = usePathname();
-  const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const mobileMenuRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 12);
-    handleScroll();
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
 
   useEffect(() => {
     if (!mobileMenuOpen) return;
@@ -64,20 +54,8 @@ export function SiteHeader({
   }, [pathname]);
 
   return (
-    <header className={`site-header relative z-50 w-full pt-0 pb-3 sm:px-5 sm:pt-0 sm:pb-3 lg:px-8 ${forceTransparent ? "bg-transparent" : opaque ? "bg-white" : "bg-white md:bg-transparent"}`}>
-      <div className={`w-full rounded-none sm:rounded-2xl px-0 pt-2 pb-3 transition-all duration-200 sm:px-6 sm:py-3.5 ${noShadow ? "shadow-none" : ""} ${
-        scrolled
-          ? forceTransparent
-            ? "bg-transparent"
-            : "bg-white/75 backdrop-blur-xl"
-          : opaque
-            ? forceTransparent
-              ? "bg-transparent"
-              : "bg-white"
-            : forceTransparent
-              ? "bg-transparent"
-              : "bg-white md:bg-transparent"
-      }`}>
+    <header className="site-header relative z-50 w-full bg-transparent pt-0 pb-3 sm:px-5 sm:pt-0 sm:pb-3 lg:px-8">
+      <div className={`w-full rounded-none bg-transparent sm:rounded-2xl px-0 pt-2 pb-3 transition-all duration-200 sm:px-6 sm:py-3.5 ${noShadow ? "shadow-none" : ""}`}>
         <div className="flex translate-y-2 items-center justify-between gap-2.5 sm:translate-y-0 sm:gap-5">
           <Link
             href="/"
@@ -95,7 +73,7 @@ export function SiteHeader({
               alt="Pakuvie"
               width={160}
               height={80}
-              className="h-auto w-22 object-contain sm:w-28"
+              className="h-11 w-auto translate-y-1 object-contain sm:h-13"
               priority
             />
 

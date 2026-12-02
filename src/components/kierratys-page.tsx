@@ -1,157 +1,99 @@
 "use client";
 
-import { ArrowRight } from "lucide-react";
+import { Armchair, ArrowRight, BedDouble, Bike, ExternalLink, Refrigerator, Sofa, Trash2 } from "lucide-react";
 import ServicePageLayout from "@/components/ServicePageLayout";
 import { ProcessSteps } from "@/components/ProcessSteps";
 import { ServiceList } from "@/components/ServiceList";
 import { KierratysQuoteForm } from "@/components/kierratys-quote-form";
 import { services } from "@/lib/services";
+import { recyclingFacilities, recyclingPriceList } from "@/lib/recycling-price-list";
 import { useLanguage } from "@/lib/LanguageContext";
 
 const service = services.kierratys;
-
-// "Alkaen"-hinta tarjouspohjaiselle palvelulle — ei kiinteä hinta.
-const HINTA_ALKAEN = "79";
-
-// Esimerkkilaskelma: täysi pakettiauto sekajätettä.
-const ESIMERKKI_JATEMAKSU = "148,50";
-const ESIMERKKI_KULJETUS = "99";
-
-const KIERTOKAPULA_SHOP_URL = "https://shop.pinja.cloud/kiertokapula/start";
-
-const sectionClass =
-  "rounded-2xl border border-slate-300 bg-white/30 p-5 shadow-sm backdrop-blur-sm sm:p-8";
+const sectionClass = "rounded-2xl border border-slate-300 bg-white/30 p-5 shadow-sm sm:p-8";
+const icons = { sofa: Sofa, armchair: Armchair, bed: BedDouble, appliance: Refrigerator, bicycle: Bike, waste: Trash2 };
 
 export function KierratysPage() {
   const { t } = useLanguage();
-
-  const steps = [
-    {
-      title: t("kierratys.step1.title", "1. Kerro meille mitä viedään"),
-      description: t(
-        "kierratys.step1.description",
-        'Täytä lomake: minkälaista tavaraa tai jätettä, arvioitu määrä (esim. "täysi pakettiauto sekajätettä"), nouto-osoite ja toivottu ajankohta.',
-      ),
-    },
-    {
-      title: t("kierratys.step2.title", "2. Sovimme ajankohdan"),
-      description: t(
-        "kierratys.step2.description",
-        "Vahvistamme sinulle sopivan noutoajan sähköpostitse tai puhelimitse.",
-      ),
-    },
-    {
-      title: t("kierratys.step3.title", "3. Maksat jätemaksun kierrätysasemalle"),
-      description: t(
-        "kierratys.step3.description",
-        "Maksu hoidetaan etukäteen Kiertokapulan verkkokaupassa. Muista syöttää maksun yhteydessä automme rekisterinumero — sen avulla pääsemme kierrätysasemalle. Maksu on voimassa 30 päivää maksuhetkestä.",
-      ),
-    },
-    {
-      title: t("kierratys.step4.title", "4. Nouto ja lajittelu"),
-      description: t(
-        "kierratys.step4.description",
-        "Tulemme sovittuna päivänä, kannamme tavarat pois ja lajittelemme ne oikeisiin jakeisiin (sekajäte, metalli, puu, sähkölaitteet jne.) ennen kierrätysasemalle viemistä.",
-      ),
-    },
-    {
-      title: t("kierratys.step5.title", "5. Lasku vain työstä"),
-      description: t(
-        "kierratys.step5.description",
-        "Laskutamme vain kuljetuksesta ja lajittelutyöstä, joten laskusi on selkeä ja läpinäkyvä.",
-      ),
-    },
-  ];
+  const steps = [1, 2, 3, 4, 5].map(step => ({
+    title: t(`kierratys.step${step}.title`),
+    description: t(`kierratys.step${step}.description`),
+  }));
 
   return (
     <ServicePageLayout
+      className="recycling-page"
       title={t("services.kierratys.title", service.title)}
       description={t("services.kierratys.description", service.description)}
     >
-      {/* Miten palvelu toimii */}
-      <section className={sectionClass}>
-        <h2 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
-          {t("kierratys.how_it_works", "Miten palvelu toimii")}
-        </h2>
-        <div className="mt-6">
-          <ProcessSteps steps={steps} />
-        </div>
-
-        {/* Kiertokapulan verkkokauppa liittyy vaiheeseen 3. ProcessSteps ottaa
-            vastaan vain tekstiä, joten linkki ja huomautus ovat vaiheiden alla. */}
-        <div className="mt-5 space-y-2">
-          <a
-            href={KIERTOKAPULA_SHOP_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            data-testid="kiertokapula-shop-link"
-            className="inline-flex items-center gap-2 text-[14px] font-bold text-blue-700 underline underline-offset-2 transition hover:text-blue-800 sm:text-base"
-          >
-            {t("kierratys.shop_link", "Siirry Kiertokapulan verkkokauppaan")}
-            <ArrowRight className="h-4 w-4" />
-          </a>
-          <p className="max-w-3xl text-[13px] italic leading-[1.7] text-slate-600 sm:text-[14px]">
-            {t(
-              "kierratys.shop_note",
-              "Saat tarkat ohjeet ja rekisterinumeron sähköpostitse.",
-            )}
-          </p>
-        </div>
-      </section>
-
-      {/* Hinnoittelu */}
-      <section className={sectionClass}>
-        <h2 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+      <section className={sectionClass} aria-labelledby="recycling-prices-title">
+        <h2 id="recycling-prices-title" className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
           {t("services.kierratys.pricingTitle", service.pricingTitle)}
         </h2>
         <p className="mt-3 max-w-3xl text-[14px] leading-[1.75] text-slate-700 sm:text-base">
           {t("services.kierratys.pricingDescription", service.pricingDescription)}
         </p>
-
-        <div className="mt-6">
-          <ServiceList
-            items={[
-              `${t("kierratys.price_transport", "Kuljetus ja lajittelu alkaen")} ${HINTA_ALKAEN} €`,
-              t(
-                "kierratys.price_fee_note",
-                "Jätemaksun suuruus riippuu jätelajista ja määrästä — näet tarkan hinnan kierrätysaseman verkkokaupassa ennen maksamista",
-              ),
-            ]}
-          />
+        <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4" data-testid="recycling-price-list">
+          {recyclingPriceList.map(item => {
+            const Icon = icons[item.icon];
+            return (
+              <article key={item.id} className="recycling-price-card flex flex-col gap-3 rounded-2xl border border-slate-300 p-5" data-service={item.id}>
+                <Icon aria-hidden="true" className="h-6 w-6 text-[var(--accent)]" />
+                <h3 className="min-h-12 text-base font-bold leading-snug">{t(`kierratys.pricelist.${item.id}`)}</h3>
+                <p className="mt-auto flex items-baseline gap-2 text-3xl font-bold text-[var(--foreground)]">
+                  <span className="text-xs font-medium text-slate-600">{t("kierratys.pricelist.from")}</span>
+                  <span data-testid={`recycling-price-${item.id}`}>{item.price} €</span>
+                </p>
+              </article>
+            );
+          })}
         </div>
-
-        <p className="mt-5 max-w-3xl text-[14px] leading-[1.75] text-slate-700 sm:text-base">
-          {t("kierratys.price_example", "Esimerkki: Täysi pakettiauto sekajätettä")} →{" "}
-          {t("kierratys.price_example_fee", "jätemaksu kierrätysasemalle n.")}{" "}
-          {ESIMERKKI_JATEMAKSU} €,{" "}
-          {t("kierratys.price_example_transport", "kuljetus ja lajittelu meiltä")}{" "}
-          {ESIMERKKI_KULJETUS} €.
-        </p>
+        <p className="mt-4 text-sm font-semibold text-slate-700">{t("kierratys.pricelist.vat")}</p>
+        <h3 className="mt-7 text-lg font-bold">{t("kierratys.pricelist.includes")}</h3>
+        <div className="mt-3"><ServiceList items={[0, 1, 2, 3].map(i => t(`kierratys.pricelist.included.${i}`))} /></div>
+        <p className="mt-4 max-w-4xl text-sm leading-7 text-slate-700">{t("kierratys.pricelist.extras")}</p>
+        <p className="mt-4 max-w-4xl text-sm font-semibold leading-7 text-slate-700">{t("kierratys.pricelist.confirmation")}</p>
+        <div className="mt-7 border-t border-slate-300 pt-6">
+          <h3 className="text-xl font-bold">{t("kierratys.pricelist.cta.title")}</h3>
+          <p className="mt-2 text-sm leading-7 text-slate-700">{t("kierratys.pricelist.cta.description")}</p>
+          <a href="#quote" className="home-primary mt-4 gap-3" data-testid="recycling-quote-cta">
+            {t("kierratys.pricelist.cta.button")}<ArrowRight aria-hidden="true" className="h-4 w-4" />
+          </a>
+        </div>
+        <p className="mt-5 max-w-4xl text-sm leading-7 text-slate-700">{t("kierratys.pricelist.area")}</p>
       </section>
 
-      {/* Mitä otamme mukaan */}
+      <section className={sectionClass} aria-labelledby="recycling-steps-title">
+        <h2 id="recycling-steps-title" className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">{t("kierratys.how_it_works", "Miten palvelu toimii")}</h2>
+        <div className="mt-6"><ProcessSteps steps={steps} /></div>
+      </section>
+
       <section className={sectionClass}>
-        <h2 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
-          {t("kierratys.includes_title", "Mitä otamme mukaan")}
-        </h2>
-        <div className="mt-6">
-          <ServiceList
-            items={service.includes.map((item, i) =>
-              t(`services.kierratys.includes.${i}`, item),
-            )}
-          />
-        </div>
+        <h2 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">{t("kierratys.includes_title", "Mitä otamme mukaan")}</h2>
+        <div className="mt-6"><ServiceList items={service.includes.map((item, i) => t(`services.kierratys.includes.${i}`, item))} /></div>
         <p className="mt-5 max-w-3xl text-[14px] leading-[1.75] text-slate-700 sm:text-base">
-          {t(
-            "kierratys.excludes_note",
-            "Ei sisällä vaarallista jätettä, esim. maaleja, kemikaaleja tai akkuja — kysy näistä erikseen.",
-          )}
+          {t("kierratys.excludes_note", "Ei sisällä vaarallista jätettä, esim. maaleja, kemikaaleja tai akkuja — kysy näistä erikseen.")}
         </p>
       </section>
 
-      {/* Tarjouspyyntölomake */}
       <KierratysQuoteForm />
 
+      <section className={sectionClass} aria-labelledby="recycling-facilities-title">
+        <h2 id="recycling-facilities-title" className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">{t("kierratys.receivers.title")}</h2>
+        <p className="mt-3 max-w-4xl text-sm leading-7 text-slate-700">{t("kierratys.receivers.intro")}</p>
+        <div className="mt-6 grid gap-6 md:grid-cols-2">
+          {recyclingFacilities.map(facility => (
+            <article key={facility.id} className="flex flex-col items-start rounded-2xl border border-slate-300 p-5">
+              <h3 className="text-lg font-bold">{t(`kierratys.receivers.${facility.id}.title`)}</h3>
+              <p className="mb-4 mt-3 text-sm leading-7 text-slate-700">{t(`kierratys.receivers.${facility.id}.description`)}</p>
+              <a href={facility.href} target="_blank" rel="noopener noreferrer" className="recycling-facility-link mt-auto inline-flex min-h-11 items-center gap-2 py-2 text-sm font-bold underline underline-offset-4" data-testid={`recycling-facility-${facility.id}`}>
+                {t(`kierratys.receivers.${facility.id}.button`)}<ExternalLink aria-hidden="true" className="h-4 w-4 shrink-0" />
+              </a>
+            </article>
+          ))}
+        </div>
+        <p className="mt-5 max-w-4xl text-sm leading-7 text-slate-700">{t("kierratys.receivers.note")}</p>
+      </section>
     </ServicePageLayout>
   );
 }

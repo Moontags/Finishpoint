@@ -20,13 +20,13 @@ export function ServicePage({
   return (
     <ServicePageLayout title={title} description={description}>
       {seasonBanner ? (
-        <div className="rounded-2xl border border-emerald-200 bg-emerald-50/80 px-5 py-4 text-[14px] font-semibold text-emerald-700 backdrop-blur-sm sm:text-[15px]">
+        <div className="rounded-2xl border border-emerald-200 bg-emerald-50/80 px-5 py-4 text-[14px] font-semibold text-emerald-700 sm:text-[15px]">
           {seasonBanner}
         </div>
       ) : null}
 
       {service.slug !== 'muutot' && (
-        <section className="relative grid gap-5 overflow-hidden rounded-2xl border border-slate-300 bg-white/30 p-5 shadow-sm backdrop-blur-sm sm:p-8 lg:grid-cols-[1.15fr_0.85fr]">
+        <section className="relative grid gap-5 overflow-hidden rounded-2xl border border-slate-300 bg-white/30 p-5 shadow-sm sm:p-8 lg:grid-cols-[1.15fr_0.85fr]">
           <div className="relative z-1 space-y-4">
             <h2 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-4xl">
               {t(`services.${service.slug}.valueProposition`, service.valueProposition)}
@@ -36,7 +36,7 @@ export function ServicePage({
             </p>
           </div>
 
-          <div className="relative z-1 rounded-xl border border-slate-300 bg-white/40 p-5 backdrop-blur-sm">
+          <div className="relative z-1 rounded-xl border border-slate-300 bg-white/40 p-5">
             <p className="text-[13px] font-extrabold uppercase tracking-[0.22em] text-blue-600 sm:text-[15px]">
               {t('service_page.includes', 'Sisältää')}
             </p>
@@ -48,7 +48,7 @@ export function ServicePage({
       )}
 
       {service.slug === 'muutot' ? (
-        <section className="rounded-2xl border border-slate-300 bg-white/30 p-5 shadow-sm backdrop-blur-sm sm:p-8" aria-labelledby="two-room-move-title">
+        <section className="rounded-2xl border border-slate-300 bg-white/30 p-5 shadow-sm sm:p-8" aria-labelledby="two-room-move-title">
           <h2 id="two-room-move-title" className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
             {t('services.muutot.twoRoom.title', 'Kaksion muutto – kaksi kantajaa, pakettiauto ja peräkärry')}
           </h2>
@@ -69,7 +69,7 @@ export function ServicePage({
 
       {service.slug === "muutot" ? <div id="apumies" className="scroll-mt-24"><HelperService /></div> : null}
 
-      <section className="rounded-2xl border border-slate-300 bg-white/30 p-5 shadow-sm backdrop-blur-sm sm:p-8">
+      <section className="rounded-2xl border border-slate-300 bg-white/30 p-5 shadow-sm sm:p-8">
         <h2 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">{t(`services.${service.slug}.pricingTitle`, service.pricingTitle)}</h2>
         <p className="mt-3 max-w-3xl text-[14px] leading-[1.75] text-slate-700 sm:text-base">
           {t(`services.${service.slug}.pricingDescription`, service.pricingDescription)}
@@ -77,7 +77,7 @@ export function ServicePage({
         <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center">
           <Link
             href={`/${siteCta.quoteSectionHref}`}
-            className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white/30 px-6 py-3.5 text-sm font-bold text-slate-900 backdrop-blur-sm transition duration-200 hover:bg-white/60 active:scale-[0.98] sm:w-auto"
+            className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white/30 px-6 py-3.5 text-sm font-bold text-slate-900 transition duration-200 hover:bg-white/60 active:scale-[0.98] sm:w-auto"
           >
             {t('service_page.go_to_order', 'Siirry tilaamaan')}
           </Link>

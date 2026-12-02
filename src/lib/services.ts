@@ -128,9 +128,9 @@ export const services: Record<ServiceSlug, ServiceContent> = {
   kierratys: {
     slug: "kierratys",
     navLabel: "Kierrätys",
-    title: "Kierrätys ja jätteiden poisto — me hoidamme kuljetuksen ja lajittelun",
+    title: "Kierrätyspalvelut – noudamme ja kuljetamme puolestasi",
     description:
-      "Täysi vintti, kellari tai varasto? Tuomme, lajittelemme ja viemme tavarasi oikeaan paikkaan — sinä maksat vain jätemaksun suoraan kierrätysasemalle, me hoidamme loput.",
+      "Tarvitsetko vanhojen huonekalujen, kodinkoneiden tai muun tarpeettoman tavaran poiskuljetusta? Pakuvie noutaa tavarat sovitusta osoitteesta ja kuljettaa ne asianmukaiseen kierrätykseen. Helppoa, nopeaa ja vaivatonta!",
     valueProposition:
       "Helppo tapa päästä eroon ylimääräisestä tavarasta vastuullisesti.",
     includes: [
@@ -139,14 +139,22 @@ export const services: Record<ServiceSlug, ServiceContent> = {
       "Sekajäte, puu, metalli, pahvi ja muu kierrätettävä jäte",
       "Isot ja painavat esineet, jotka eivät mahdu omaan autoon",
     ],
-    pricingTitle: "Hinnoittelu",
+    pricingTitle: "Kierrätyspalvelun hinnasto",
     pricingDescription:
-      "Hinta perustuu kuljetukseen ja lajitteluun käytettyyn aikaan sekä matkaan.",
-    metadataTitle: "Kierrätys ja jätteiden poisto — Pakuvie",
+      "Hinnat ovat alkaen-hintoja, jotka koskevat tavanomaista noutoa lähialueelta.",
+    metadataTitle: "Sohvan ja huonekalujen kierrätys | Pakuvie",
     metadataDescription:
-      "Tuomme, lajittelemme ja kuljetamme jätteesi kierrätysasemalle. Kodin, vintin ja varaston tyhjennykset pääkaupunkiseudulla ja Riihimäen alueella.",
+      "Sohvan nouto, huonekalujen kierrätys ja kodinkoneiden poiskuljetus pääkaupunkiseudulla, Riihimäellä, Hyvinkäällä ja Hämeenlinnassa. Katso hinnasto ja pyydä tarjous.",
     keywords: [
-      "kierrätys",
+      "Pakuvie kierrätyspalvelu",
+      "sohvan kierrätys",
+      "sohvan nouto",
+      "huonekalujen kierrätys",
+      "kodinkoneiden poiskuljetus",
+      "kierrätyspalvelu pääkaupunkiseutu",
+      "kierrätyskuljetus Riihimäki",
+      "kierrätyspalvelu Hyvinkää",
+      "tavaroiden poiskuljetus Hämeenlinna",
       "jätteiden poisto",
       "tavaran poisto",
       "vintin tyhjennys",

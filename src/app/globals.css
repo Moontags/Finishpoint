@@ -8,9 +8,25 @@
   --card-border: #383838;
   --accent: #e85d1a;
   --accent-strong: #e85d1a;
+  /* Slightly muted button fills keep labels at full opacity. */
+  --button-accent: #CE591F;
+  --button-accent-hover: #E0713D;
   /* Laskuriosion ja footerin yhteinen taustasävy. Oletus on muun sivuston
      pintaväri; etusivu ylikirjoittaa tämän (ks. .home-page). */
   --surface-panel: #161616;
+  --page-grain:
+    radial-gradient(circle at 2px 3px, rgba(255, 255, 255, .10) 0 .45px, transparent .95px) 0 0 / 7px 11px,
+    radial-gradient(circle at 4px 1px, rgba(0, 0, 0, .21) 0 .55px, transparent 1.15px) 0 0 / 11px 7px,
+    radial-gradient(circle at 1px 5px, rgba(0, 0, 0, .15) 0 .4px, transparent .95px) 0 0 / 13px 9px;
+  --page-background:
+    var(--page-grain),
+    radial-gradient(ellipse at 82% 0%, #3C4035 0%, transparent 62%),
+    radial-gradient(ellipse at 0% 72%, #3D3F3B 0%, transparent 58%),
+    linear-gradient(145deg, #31362C, #33352E);
+  --field-border: #484842;
+  --field-label: #C3C7CB;
+  --field-placeholder: #B8C0C7;
+  --section-divider: linear-gradient(90deg, transparent, rgba(195, 201, 207, .23), transparent);
 }
 
 @theme inline {
@@ -111,8 +127,8 @@ body {
   min-height: 48px;
 }
 
-.btn--primary { background: #e85d1a; color: #fff; }
-.btn--primary:hover { background: #ff7a3d; }
+.btn--primary { background: var(--button-accent); color: #fff; }
+.btn--primary:hover { background: var(--button-accent-hover); }
 
 .btn--outline { background: transparent; color: #e85d1a; border-color: #e85d1a; }
 .btn--outline:hover { background: #212121; }
@@ -350,8 +366,8 @@ button:focus-visible {
 .home-hero h1 { font-size: clamp(34px, 4.4vw, 60px); line-height: 1.04; font-weight: 800; letter-spacing: -.05em; }
 .home-hero-copy > p:not(.home-eyebrow) { color: #b3b3aa; font-size: clamp(16px, 1.6vw, 21px); line-height: 1.55; margin-block: 20px; max-width: 440px; }
 .home-hero-image { position: relative; aspect-ratio: 1.55; }
-.home-primary { display: inline-flex; align-items: center; justify-content: center; gap: 24px; min-height: 48px; padding: 12px 24px; background: #e85d1a; color: white; border-radius: 8px; font-weight: 700; }
-.home-primary:hover { background: #ff7a3d; }
+.home-primary { display: inline-flex; align-items: center; justify-content: center; gap: 24px; min-height: 48px; padding: 12px 24px; background: var(--button-accent); color: white; border-radius: 8px; font-weight: 700; }
+.home-primary:hover { background: var(--button-accent-hover); }
 .home-calculator { border: 1px solid #383838; border-radius: 16px; background: #181818; box-shadow: 0 10px 30px #00000030; }
 .home-calculator #calculator { padding: 24px; scroll-margin-top: 24px; }
 .home-calculator #calculator > p:first-child { font-size: clamp(19px, 2vw, 26px); text-transform: none; letter-spacing: -.02em; color: #f0ede8; }
@@ -363,7 +379,7 @@ button:focus-visible {
 .home-calculator .service-tabs button:hover,
 .home-calculator .service-tabs a:hover { background: #212121; border-color: #66665f; transform: translateY(-1px); }
 .home-calculator .service-tabs button[aria-pressed=true] { background: #181818; border-color: #66665f; color: #f0ede8; }
-.home-calculator .calculate-price-button { background: #e85d1a; color: #fff; border-color: #e85d1a; }
+.home-calculator .calculate-price-button { background: var(--button-accent); color: #fff; border-color: var(--button-accent); }
 .home-services { padding-block: 48px; }
 .home-service-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: 22px; }
 .home-service-card { display: flex; flex-direction: column; min-width: 0; border: 1px solid #383838; border-radius: 10px; overflow: hidden; background: #181818; transition: box-shadow .2s, border-color .2s; }
@@ -386,11 +402,10 @@ button:focus-visible {
 .home-quote { padding-block: 36px; scroll-margin-top: 24px; background: #181818; }
 .home-container.home-quote { width: 100%; padding-inline: max(24px, calc((100% - 1200px) / 2)); }
 .home-quote > div, .home-quote > section { padding-inline: 0; }
-#quote button[type="submit"] { background: #e85d1a; color: #ffffff; }
+#quote button[type="submit"] { background: var(--button-accent); color: #ffffff; }
 .home-page :is(input, select, textarea):focus-visible { outline: 3px solid #e85d1a; outline-offset: 2px; }
 @media (min-width: 640px) and (max-width: 1023px) {
   .home-page header > div { padding-inline: 0; }
-  .home-page header img { width: 120px; }
   .home-page header nav { display: none; }
   .home-page header a, .home-page header button { padding-inline: 12px; }
 }
@@ -400,9 +415,14 @@ button:focus-visible {
   .home-fleet-grid > div:first-child { grid-column: 1 / -1; }
 }
 @media (max-width: 767px) {
-  .home-hero { grid-template-columns: minmax(0, 1fr); gap: 0; padding-top: 20px; }
+  .home-hero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    padding-top: 20px;
+  }
   .home-hero-copy { max-width: 520px; }
   .home-hero-image { width: min(100%, 460px); margin: 0 auto; aspect-ratio: 2; }
+  .home-hero-image img { transform: scale(1.2); }
 }
 @media (max-width: 639px) {
   .home-container { width: calc(100% - 32px); }
@@ -425,24 +445,23 @@ button:focus-visible {
 .home-calculator #calculator > p:first-child { display: none; }
 .home-calculator #calculator > div { margin-top: 0; }
 .home-calculator .calculate-price-button:disabled { opacity: .65; }
-.home-page header a[aria-label="Etusivu"] > img { display: block; width: 110px; }
+.home-page header a[aria-label="Etusivu"] > img { display: block; }
 .home-page header a[aria-label="Etusivu"] > span { display: none; }
 .home-page #quote > div:first-child h2 { display: block; }
 @media (max-width: 639px) {
   .home-calculator > h2 { margin: 20px 0 0; }
-  .home-page header a[aria-label="Etusivu"] > img { width: 88px; }
 }
 
 /* Shared finishing touches for the public booking flow. */
-.calculate-price-button { background: #e85d1a; color: #fff; border-color: #e85d1a; min-height: 48px; transition: background-color .18s, box-shadow .18s; }
-.calculate-price-button:hover:not(:disabled), .home-calculator .calculate-price-button:hover:not(:disabled) { background: #ff7a3d; border-color: #ff7a3d; box-shadow: 0 4px 12px #e85d1a26; }
+.calculate-price-button { background: var(--button-accent); color: #fff; border-color: var(--button-accent); min-height: 48px; transition: background-color .18s, box-shadow .18s; }
+.calculate-price-button:hover:not(:disabled), .home-calculator .calculate-price-button:hover:not(:disabled) { background: var(--button-accent-hover); border-color: var(--button-accent-hover); box-shadow: 0 4px 12px #e85d1a26; }
 .home-primary { transition: background-color .18s, box-shadow .18s; }
 .home-service-card:focus-visible { outline-offset: 4px; }
 .home-calculator input:not([type=checkbox]):not([type=radio]), .home-quote input, .home-quote textarea, .home-quote select { border-color: #383838; border-radius: 10px; }
 .home-calculator, .home-service-card { border-color: #383838; }
 .booking-calendar { border-color: #383838; background: #181818; }
 .booking-calendar button:disabled { opacity: .45; cursor: not-allowed; }
-.booking-calendar button[aria-pressed=true], .home-calculator .booking-calendar button[aria-pressed=true] { color: #e85d1a; background: #212121; border-color: #e85d1a; box-shadow: inset 0 0 0 1px #e85d1a; }
+.booking-calendar button[aria-pressed=true], .home-calculator .booking-calendar button[aria-pressed=true] { color: #e85d1a; background: #212121; border-color: var(--accent); box-shadow: inset 0 0 0 1px #e85d1a; }
 .booking-period { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px; margin-block: 8px 12px; }
 .booking-period > span { order: -1; width: 100%; text-align: center; text-transform: capitalize; color: #f0ede8; font-size: 14px; font-weight: 650; }
 .booking-period button { display: inline-flex; align-items: center; justify-content: center; gap: 3px; min-height: 44px; border: 0; border-radius: 8px; padding: 6px 8px; color: #e85d1a; font-size: 13px; font-weight: 600; }
@@ -464,44 +483,44 @@ button:focus-visible {
 .service-page h1, .service-page h2, .service-page h3 { color: #f0ede8; }
 .service-page > div > .pointer-events-none { opacity: .12; }
 .service-page section.rounded-2xl, .service-page section > .rounded-2xl, .service-page section a.rounded-2xl { background-color: #181818; border-color: #383838; box-shadow: 0 3px 12px #00000030; }
-.service-page a[href="/#quote"], .service-page button[type="submit"] { background: #e85d1a; color: #fff; border-color: #e85d1a; }
-.service-page a[href="/#quote"]:hover, .service-page button[type="submit"]:hover:not(:disabled) { background: #ff7a3d; }
+.service-page a[href="/#quote"], .service-page button[type="submit"] { background: var(--button-accent); color: #fff; border-color: var(--button-accent); }
+.service-page a[href="/#quote"]:hover, .service-page button[type="submit"]:hover:not(:disabled) { background: var(--button-accent-hover); }
 .service-page input:not([type="checkbox"]):not([type="radio"]), .service-page select, .service-page textarea { font-size: 16px; border-color: #383838; background: #181818; }
 .service-page input:not([type="checkbox"]):not([type="radio"]), .service-page select { min-height: 48px; }
 .btn:not(.btn--outline-light), .btn:not(.btn--outline-light):hover { filter: none; }
-.btn--primary { background: #e85d1a; }
-.btn--primary:hover { background: #ff7a3d; }
+.btn--primary { background: var(--button-accent); }
+.btn--primary:hover { background: var(--button-accent-hover); }
 
 .public-area { background: #161616; }
 .public-area > div > .pointer-events-none { opacity: .12; }
 .public-area h2, .public-area h3 { color: #f0ede8; }
 .public-area a.group { background: #181818; border: 1px solid #383838; box-shadow: 0 3px 12px #00000030; }
-.public-area .area-order-button { background: #e85d1a; color: #fff; }
-.public-area .area-order-button:hover { background: #ff7a3d; }
+.public-area .area-order-button { background: var(--button-accent); color: #fff; }
+.public-area .area-order-button:hover { background: var(--button-accent-hover); }
 
 .home-helper { padding-bottom: 40px; }
 .home-helper .home-service-copy { padding: clamp(20px, 4vw, 36px); }
 
 /* MP-Logistiikka palette: charcoal surfaces, warm white text, orange actions. */
-header a[href$="#quote"] { background-color: var(--accent); border-color: var(--accent); color: #fff; }
-header a[href$="#quote"]:hover, #quote button[type="submit"]:hover:not(:disabled) { background-color: #ff7a3d; border-color: #ff7a3d; }
+header a[href$="#quote"] { background-color: var(--button-accent); border-color: var(--button-accent); color: #fff; }
+header a[href$="#quote"]:hover, #quote button[type="submit"]:hover:not(:disabled) { background-color: var(--button-accent-hover); border-color: var(--button-accent-hover); }
 
 /* Match utility-based public components to the same dark palette. */
-:is(.home-page, .service-page, .public-area) { color-scheme: dark; }
-:is(.home-page, .service-page, .public-area) [class*="text-slate-"] { color: #b3b3aa; }
-:is(.home-page, .service-page, .public-area) [class*="border-slate-"] { border-color: #383838; }
-:is(.home-page, .service-page, .public-area) [class*="bg-white"] { background-color: #181818; }
-:is(.home-page, .service-page, .public-area) header { background-color: #111111; }
-:is(.home-page, .service-page, .public-area) header [class*="text-slate-"] { color: #f0ede8; }
-:is(.home-page, .service-page, .public-area) header a[href$="#quote"],
+:is(.home-page, .service-page, .public-area, .public-page) { color-scheme: dark; }
+:is(.home-page, .service-page, .public-area, .public-page) [class*="text-slate-"] { color: #b3b3aa; }
+:is(.home-page, .service-page, .public-area, .public-page) [class*="border-slate-"] { border-color: #383838; }
+:is(.home-page, .service-page, .public-area, .public-page) [class*="bg-white"] { background-color: #181818; }
+:is(.home-page, .service-page, .public-area, .public-page) header { background-color: #111111; }
+:is(.home-page, .service-page, .public-area, .public-page) header [class*="text-slate-"] { color: #f0ede8; }
+:is(.home-page, .service-page, .public-area, .public-page) header a[href$="#quote"],
 .home-primary, .calculate-price-button, .home-calculator .calculate-price-button,
 #quote button[type="submit"], .btn--primary, .public-area .area-order-button,
 .service-page a[href="/#quote"], .service-page button[type="submit"] { color: #0a0a0a; }
-:is(.home-page, .service-page, .public-area) header a[href$="#quote"] { background-color: #e85d1a; border-color: #e85d1a; }
-:is(.home-page, .service-page, .public-area) header a[href$="#quote"]:hover { background-color: #ff7a3d; }
-:is(.home-page, .service-page, .public-area) :is(input, select, textarea) { color: #f0ede8; background-color: #181818; }
-:is(.home-page, .service-page, .public-area) :is(input, textarea)::placeholder { color: #aaa99f; }
-:is(.home-page, .service-page, .public-area) footer a:hover { color: #ff7a3d; }
+:is(.home-page, .service-page, .public-area, .public-page) header a[href$="#quote"] { background-color: var(--button-accent); border-color: var(--button-accent); }
+:is(.home-page, .service-page, .public-area, .public-page) header a[href$="#quote"]:hover { background-color: var(--button-accent-hover); }
+:is(.home-page, .service-page, .public-area, .public-page) :is(input, select, textarea) { color: #f0ede8; background-color: #181818; }
+:is(.home-page, .service-page, .public-area, .public-page) :is(input, textarea)::placeholder { color: #aaa99f; }
+:is(.home-page, .service-page, .public-area, .public-page) footer a:hover { color: #ff7a3d; }
 
 /* Calculator: MP-Logistiikka surfaces, selected states and readable values. */
 .home-page .home-calculator { background: #181818; border-color: #383838; }
@@ -510,22 +529,22 @@ header a[href$="#quote"]:hover, #quote button[type="submit"]:hover:not(:disabled
 .home-page .home-calculator [class*="text-slate-8"],
 .home-page .home-calculator .booking-calendar button { color: #f0ede8; }
 .home-page .home-calculator .booking-calendar { background: #111111; border-color: #383838; }
-.home-page .home-calculator .booking-calendar button[aria-pressed=true] { background: #e85d1a26; border-color: #e85d1a; color: #ff7a3d; }
-.home-page .home-calculator .service-tabs button[aria-pressed=true] { background: #181818; border-color: #e85d1a; color: #f0ede8; }
+.home-page .home-calculator .booking-calendar button[aria-pressed=true] { background: #e85d1a26; border-color: var(--accent); color: #ff7a3d; }
+.home-page .home-calculator .service-tabs button[aria-pressed=true] { background: #181818; border-color: var(--accent); color: #f0ede8; }
 .home-page .home-calculator .booking-calendar button[aria-pressed=true] span { color: #ff7a3d; }
 .home-page .home-calculator .service-tabs :is(button,a):hover,
-.home-page .home-calculator .booking-calendar button:hover:not(:disabled) { background-color: #212121; border-color: #e85d1a; }
-.home-page .home-calculator .calculate-price-button { background: #e85d1a; border-color: #e85d1a; color: #0a0a0a; }
-.home-page .home-calculator .calculate-price-button:hover:not(:disabled) { background: #ff7a3d; border-color: #ff7a3d; }
+.home-page .home-calculator .booking-calendar button:hover:not(:disabled) { background-color: #212121; border-color: var(--accent); }
+.home-page .home-calculator .calculate-price-button { background: var(--button-accent); border-color: var(--button-accent); color: #0a0a0a; }
+.home-page .home-calculator .calculate-price-button:hover:not(:disabled) { background: var(--button-accent-hover); border-color: var(--button-accent-hover); }
 .home-page .home-calculator input { accent-color: #e85d1a; }
 .home-page header a[aria-label="Etusivu"] > img { background-color: transparent; }
 .home-page .home-calculator [class*="bg-slate-100"] { background-color: #212121; }
 
 /* Header shares the page surface, including the inner navigation wrapper. */
-:is(.home-page, .service-page, .public-area) header,
-:is(.home-page, .service-page, .public-area) header > div { background-color: #161616; background-image: none; }
-:is(.home-page, .service-page, .public-area) header[class],
-:is(.home-page, .service-page, .public-area) header[class] > div[class] { background: #161616; }
+:is(.home-page, .service-page, .public-area, .public-page) header,
+:is(.home-page, .service-page, .public-area, .public-page) header > div { background-color: #161616; background-image: none; }
+:is(.home-page, .service-page, .public-area, .public-page) header[class],
+:is(.home-page, .service-page, .public-area, .public-page) header[class] > div[class] { background: #161616; }
 
 /* Cards share the page background; form fields and actions keep their contrast. */
 .home-page .home-service-card,
@@ -560,8 +579,8 @@ header a[href$="#quote"]:hover, #quote button[type="submit"]:hover:not(:disabled
 .public-area a.group[class]:hover,
 .public-area div.rounded-2xl[class],
 .public-area a.rounded-full[class] { background-color: transparent; background-image: none; box-shadow: none; }
-.public-area .area-order-button[class] { background-color: #e85d1a; color: #0a0a0a; }
-.public-area .area-order-button[class]:hover { background-color: #ff7a3d; }
+.public-area .area-order-button[class] { background-color: var(--button-accent); color: #0a0a0a; }
+.public-area .area-order-button[class]:hover { background-color: var(--button-accent-hover); }
 
 /* Soft charcoal haze inspired by the translucent area-page image overlay. */
 .home-page {
@@ -604,11 +623,11 @@ header a[href$="#quote"]:hover, #quote button[type="submit"]:hover:not(:disabled
 .public-area header nav a[class*="border-blue-"] { border-color: #e85d1a; }
 
 /* Keep secondary header actions readable on hover, press and keyboard focus. */
-:is(.home-page, .service-page, .public-area) header :is(a[href="/yritysasiakkaat"], a[href^="tel:"], button[data-testid="language-toggle"], button[aria-label="Vaihda kieli"]) {
+:is(.home-page, .service-page, .public-area, .public-page) header :is(a[href="/yritysasiakkaat"], a[href^="tel:"], button[data-testid="language-toggle"], button[aria-label="Vaihda kieli"]) {
   color: #f0ede8;
   background-color: transparent;
 }
-:is(.home-page, .service-page, .public-area) header :is(a[href="/yritysasiakkaat"], a[href^="tel:"], button[data-testid="language-toggle"], button[aria-label="Vaihda kieli"]):is(:hover, :active, :focus-visible) {
+:is(.home-page, .service-page, .public-area, .public-page) header :is(a[href="/yritysasiakkaat"], a[href^="tel:"], button[data-testid="language-toggle"], button[aria-label="Vaihda kieli"]):is(:hover, :active, :focus-visible) {
   color: #f0ede8;
   background-color: #383837;
   border-color: #77776f;
@@ -616,16 +635,16 @@ header a[href$="#quote"]:hover, #quote button[type="submit"]:hover:not(:disabled
 
 /* Shared blue for section labels, matching the quote and business pages. */
 :root { --heading-accent: #8fcaff; }
-:is(.home-page, .service-page, .public-area) .uppercase[class*="text-blue-"],
-:is(.home-page, .service-page, .public-area) :is(p,div).uppercase[class*="text-blue-"] svg,
+:is(.home-page, .service-page, .public-area, .public-page) .uppercase[class*="text-blue-"],
+:is(.home-page, .service-page, .public-area, .public-page) :is(p,div).uppercase[class*="text-blue-"] svg,
 .home-eyebrow, .area-label, .area-hero__tag { color: var(--heading-accent); }
 
 /* Header states are consistent on every route, including the mobile menu. */
 .home-page .home-eyebrow { color: #f0ede8; }
 :root .site-header :is(a,button)[class]:not([href$="#quote"]) { color: #f0ede8; background-color: transparent; }
 :root .site-header :is(a,button)[class]:not([href$="#quote"]):not([aria-label="Etusivu"]):is(:hover,:active,:focus-visible) { color: #f0ede8; background-color: #383837; }
-:root .site-header a[class][href$="#quote"] { color: #0a0a0a; background-color: #e85d1a; border-color: #e85d1a; }
-:root .site-header a[class][href$="#quote"]:is(:hover,:active,:focus-visible) { color: #0a0a0a; background-color: #ff7a3d; border-color: #ff7a3d; }
+:root .site-header a[class][href$="#quote"] { color: #0a0a0a; background-color: var(--button-accent); border-color: var(--button-accent); }
+:root .site-header a[class][href$="#quote"]:is(:hover,:active,:focus-visible) { color: #0a0a0a; background-color: var(--button-accent-hover); border-color: var(--button-accent-hover); }
 :root .site-header #mobile-navigation { background-color: #292928; }
 
 /* Business-page cards reveal the existing page background. */
@@ -645,17 +664,8 @@ header a[href$="#quote"]:hover, #quote button[type="submit"]:hover:not(:disabled
   box-shadow: none;
 }
 
-/* Quiet brand lighting: static gradients keep text and transparent surfaces clear. */
-:is(.home-page, .service-page, .public-area) {
-  background-color: #292928;
-  background-image:
-    radial-gradient(ellipse 85vw 650px at 100% 120px, rgba(44, 112, 164, .16), transparent 72%),
-    radial-gradient(ellipse 65vw 700px at 0% 950px, rgba(232, 93, 26, .10), transparent 72%),
-    radial-gradient(ellipse 75vw 700px at 100% 2200px, rgba(44, 112, 164, .10), transparent 74%),
-    linear-gradient(180deg, #30302f 0%, #292928 100%);
-}
 /* Separate form controls gently from the illuminated page surface. */
-:is(.home-page, .service-page, .public-area) :is(input,select,textarea):focus-visible {
+:is(.home-page, .service-page, .public-area, .public-page) :is(input,select,textarea):focus-visible {
   outline-color: #ff7a3d;
   box-shadow: 0 0 0 4px rgba(232, 93, 26, .12);
 }
@@ -684,21 +694,6 @@ header a[href$="#quote"]:hover, #quote button[type="submit"]:hover:not(:disabled
   .home-service-card:is(:hover,:focus-visible) .home-card-link > span { transform: none; }
 }
 
-/* Soft light behind both homepage vans, contained below the image layer. */
-.home-hero-image, .home-fleet-image { isolation: isolate; }
-:is(.home-hero-image, .home-fleet-image)::before {
-  content: "";
-  position: absolute;
-  inset: 8% -2%;
-  mask-image: radial-gradient(ellipse closest-side, #000 30%, transparent 100%);
-  pointer-events: none;
-  background:
-    radial-gradient(ellipse at 35% 45%, rgba(75, 155, 218, .27), transparent 64%),
-    radial-gradient(ellipse at 72% 60%, rgba(232, 93, 26, .19), transparent 64%);
-  z-index: 0;
-}
-:is(.home-hero-image, .home-fleet-image) img { z-index: 1; }
-
 /* Hairline section dividers fade into the transparent page surface. */
 .home-page :is(.home-services, .home-helper, .home-fleet, .home-quote) { position: relative; }
 .home-page :is(.home-services, .home-helper, .home-fleet, .home-quote)::before {
@@ -710,11 +705,91 @@ header a[href$="#quote"]:hover, #quote button[type="submit"]:hover:not(:disabled
   width: min(calc(100% - 48px), 1200px);
   height: 1px;
   pointer-events: none;
-  background: linear-gradient(90deg, transparent 0%, rgba(143, 202, 255, .28) 35%, rgba(232, 93, 26, .30) 65%, transparent 100%);
+  background: var(--section-divider);
+}
+.home-page .home-services::before {
+  background: linear-gradient(90deg, transparent, rgba(232, 93, 26, .38), transparent);
 }
 
 /* Final shared details: consistent actions and transparent supporting surfaces. */
-:is(.home-page, .service-page) .helper-quote-button { background-color: #e85d1a; color: #0a0a0a; transition: background-color .2s ease; }
-:is(.home-page, .service-page) .helper-quote-button:hover { background-color: #ff7a3d; color: #0a0a0a; }
+:is(.home-page, .service-page) .helper-quote-button { background-color: var(--button-accent); color: #0a0a0a; transition: background-color .2s ease; }
+:is(.home-page, .service-page) .helper-quote-button:hover { background-color: var(--button-accent-hover); color: #0a0a0a; }
 .service-page.business-page .business-card li[class*="bg-white"],
 .home-page footer a[class*="bg-white"] { background-color: transparent; box-shadow: none; }
+
+/* Shared background for public pages. */
+.site-header[class],
+.site-header[class] > div[class] {
+  background: transparent !important;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+:is(.home-page, .service-page, .public-area, .public-page) {
+  --surface-panel: transparent;
+  background: var(--page-background);
+}
+:is(.home-page, .service-page, .public-area, .public-page) :is(header[class], header[class] > div[class], footer[class]) {
+  background-color: transparent;
+  background-image: none;
+}
+.public-area > main[class] { background: transparent; }
+:is(.service-page, .public-area, .public-page) :is(section.rounded-2xl, section > .rounded-2xl, section > div > .rounded-2xl, section .grid > .rounded-2xl, a.group) {
+  background-color: transparent;
+  background-image: none;
+  box-shadow: none;
+}
+:is(.home-page, .service-page, .public-area, .public-page) :is(h1,h2,h3)[class] { color: var(--foreground); }
+/* Existing decorative photos stay subtle beneath the shared grey canvas. */
+.public-page section > .pointer-events-none { opacity: .06; }
+:is(.service-page, .public-area) > div > .pointer-events-none { opacity: .06; }
+/* Keep the shared canvas continuous across the header and service content. */
+.service-page > div > .pointer-events-none { opacity: 0; }
+.public-page :is(input,select,textarea) { color: var(--foreground); background-color: #212528; border-color: #666C72; }
+
+.public-page :is(button,a)[class*="bg-blue-"] { background-color: var(--button-accent); color: #0a0a0a; }
+.public-page :is(button,a)[class*="bg-blue-"]:hover:not(:disabled) { background-color: var(--button-accent-hover); }
+
+/* Quote fields reveal the shared background, including their focus state. */
+:is(.home-page, .service-page, .public-area, .public-page) #quote { background-color: transparent; }
+:is(.home-page, .service-page, .public-area, .public-page) #quote :is(input:not([type=checkbox]):not([type=radio]), textarea, select) { background-color: transparent; backdrop-filter: none; -webkit-backdrop-filter: none; }
+:is(.home-page, .service-page, .public-area, .public-page) #quote select option { background-color: #212528; color: var(--foreground); }
+
+/* Mobile day tiles stay transparent, including hover and selected states. */
+#calculator .booking-days button[aria-pressed] { background: transparent; }
+
+/* Calculator and quote fields share the same transparent surface and contrast. */
+:is(#calculator, #quote) :is(input:not([type=checkbox]):not([type=radio]), select, textarea) {
+  background-color: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border-color: var(--field-border);
+  color: var(--foreground);
+}
+:is(#calculator, #quote) label { color: var(--field-label); }
+:is(#calculator, #quote) :is(input, textarea)::placeholder { color: var(--field-placeholder); opacity: 1; }
+:is(#calculator, #quote) :is(input:not([type=checkbox]):not([type=radio]), select, textarea):focus-visible { border-color: var(--accent); }
+
+/* The mobile transport selector blends into the calculator like the inputs. */
+#calculator button[aria-controls="service-options"] { background-color: transparent; border-color: var(--field-border); }
+#calculator button[aria-controls="service-options"]:focus-visible { border-color: var(--accent); }
+
+/* Service content cards reveal the canvas without a solid fill or frosted panel. */
+.service-page :is(section.rounded-2xl, article.rounded-2xl, .home-service-card, div.rounded-xl[class*="bg-white"], li.rounded-xl[class*="bg-white"]) {
+  background-color: transparent;
+  background-image: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  box-shadow: none;
+}
+
+/* Recycling price-list details are scoped to this service only. */
+.recycling-page .recycling-price-card { transition: border-color .2s ease, transform .2s ease; }
+.recycling-page .recycling-facility-link { color: var(--heading-accent); }
+.recycling-page .recycling-facility-link:hover { color: var(--foreground); }
+@media (hover: hover) and (pointer: fine) {
+  .recycling-page .recycling-price-card:hover { border-color: var(--button-accent); transform: translateY(-2px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .recycling-page .recycling-price-card { transition: none; }
+  .recycling-page .recycling-price-card:hover { transform: none; }
+}

@@ -69,7 +69,7 @@ export default function CheckoutPage() {
   };
   if (typeof window === "undefined") return null;
   return (
-    <main className="min-h-screen overflow-x-clip bg-[#f5f6f8] text-slate-900">
+    <main className="public-page min-h-screen overflow-x-clip bg-[#f5f6f8] text-slate-900">
       <SiteHeader opaque noShadow />
       <section className="relative overflow-hidden">
         <div className="pointer-events-none absolute inset-0">

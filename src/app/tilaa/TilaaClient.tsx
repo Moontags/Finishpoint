@@ -140,7 +140,7 @@ function TilaaContent() {
                 </p>
                 <p
                   className="mt-1 text-4xl font-extrabold leading-none"
-                  style={{ color: "#1e3a5f" }}
+                  style={{ color: "var(--foreground)" }}
                 >
                   {formatPrice(priceNum)}
                 </p>

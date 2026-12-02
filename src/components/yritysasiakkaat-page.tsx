@@ -8,7 +8,7 @@ import { useLanguage } from "@/lib/LanguageContext";
 import { MONTHLY_CONTRACT_SERVICE_TYPE } from "@/lib/services";
 
 const sectionClass =
-  "business-card rounded-2xl border border-slate-300 bg-white/30 p-5 shadow-sm backdrop-blur-sm sm:p-8";
+  "business-card rounded-2xl border border-slate-300 bg-white/30 p-5 shadow-sm sm:p-8";
 
 export function YritysasiakkaatPage() {
   const { t } = useLanguage();
@@ -58,7 +58,7 @@ export function YritysasiakkaatPage() {
           <a
             href="#quote"
             data-testid="yritys-contract-cta"
-            className="inline-flex items-center justify-center gap-2 rounded-xl border-[0.5px] border-slate-400 bg-white/30 px-6 py-3.5 text-sm font-bold text-slate-900 backdrop-blur-sm transition duration-200 hover:bg-white/60 active:scale-[0.98]"
+            className="inline-flex items-center justify-center gap-2 rounded-xl border-[0.5px] border-slate-400 bg-white/30 px-6 py-3.5 text-sm font-bold text-slate-900 transition duration-200 hover:bg-white/60 active:scale-[0.98]"
           >
             {t("yritys.contract.cta", "Kysy tarjous kuukausisopimuksesta")}
             <ArrowUpRight className="h-4 w-4" />
@@ -68,7 +68,7 @@ export function YritysasiakkaatPage() {
 
       {/* Tarjouslomake — sama komponentti kuin etusivulla, palvelutyyppi
           esivalittuna kuukausisopimukseksi. */}
-      <section className="business-card rounded-2xl border border-slate-300 bg-white/30 shadow-sm backdrop-blur-sm">
+      <section className="business-card rounded-2xl border border-slate-300 bg-white/30 shadow-sm">
         <QuoteRequestForm initialServiceType={MONTHLY_CONTRACT_SERVICE_TYPE} />
       </section>
     </ServicePageLayout>

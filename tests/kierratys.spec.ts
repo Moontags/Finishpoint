@@ -1,59 +1,67 @@
 import { test, expect } from '@playwright/test';
 
 test.describe('Kierrätys page', () => {
-  test('page loads with hero, steps and pricing', async ({ page }) => {
+  test('page shows the new pricing model and retains the service sections', async ({ page }) => {
     await page.goto('/kierratys');
-    await page.waitForLoadState('networkidle');
-
-    await expect(page.locator('h1')).toContainText('Kierrätys ja jätteiden poisto');
-    await expect(page.locator('h2', { hasText: 'Miten palvelu toimii' })).toBeVisible();
-    // Vaiheet 3 ja 6 on yhdistetty, joten viimeinen vaihe on 5.
-    await expect(page.locator('h3', { hasText: '3. Maksat jätemaksun' })).toBeVisible();
-    await expect(page.locator('h3', { hasText: '5. Lasku vain työstä' })).toBeVisible();
-    await expect(page.locator('h3', { hasText: '6. Jätemaksun' })).toHaveCount(0);
-    await expect(page.locator('h2', { hasText: 'Mitä otamme mukaan' })).toBeVisible();
-    // Usein kysyttyä poistettu — sisältö oli jo katettu vaiheissa ja hinnoittelussa.
-    await expect(page.locator('h2', { hasText: 'Usein kysyttyä' })).toHaveCount(0);
+    await expect(page.locator('h1')).toHaveText('Kierrätyspalvelut – noudamme ja kuljetamme puolestasi');
+    await expect(page.getByRole('heading', { name: 'Miten palvelu toimii', exact: true })).toBeVisible();
+    await expect(page.getByRole('heading', { name: '3. Vahvistamme hinnan', exact: true })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Mitä otamme mukaan', exact: true })).toBeVisible();
+    await expect(page.getByText('3. Maksat jätemaksun', { exact: false })).toHaveCount(0);
+    await expect(page.getByText('5. Lasku vain työstä', { exact: false })).toHaveCount(0);
+    await expect(page.locator('[data-testid="kierratys-form"]')).toBeVisible();
+    await expect(page.getByText('Palvelemme pääkaupunkiseudulla, Riihimäellä', { exact: false })).toBeVisible();
   });
 
-  test('shows the starting price and the filled-in example figures', async ({ page }) => {
+  test('associates each service with the requested VAT-inclusive starting price', async ({ page }) => {
     await page.goto('/kierratys');
-
-    await expect(page.getByText('Kuljetus ja lajittelu alkaen 79 €')).toBeVisible();
-    await expect(page.getByText('148,50')).toBeVisible();
-    await expect(page.getByText('kuljetus ja lajittelu meiltä')).toBeVisible();
-    // Kaikki hintaplaceholderit on nyt täytetty.
-    await expect(page.getByText('[TÄYTÄ', { exact: false })).toHaveCount(0);
+    const prices = [
+      ['sofa2', '2-istuttavan sohvan kierrätys', '99 €'],
+      ['sofa3', '3-istuttavan sohvan kierrätys', '119 €'],
+      ['sofapair', 'Kahden sohvan kierrätys (2+3)', '169 €'],
+      ['armchair', 'Nojatuolin kierrätys', '89 €'],
+      ['bed', 'Sängyn tai runkopatjan kierrätys', '99 €'],
+      ['appliance', 'Pesukoneen tai jääkaapin kierrätys', '89 €'],
+      ['bicycles', 'Polkupyörien nouto', '79 €'],
+      ['waste', 'Pieni sekajätekuorma, enintään 1 m³', '119 €'],
+    ];
+    await expect(page.locator('[data-testid="recycling-price-list"] article')).toHaveCount(8);
+    for (const [id, label, price] of prices) {
+      const card = page.locator(`[data-service="${id}"]`);
+      await expect(card.getByRole('heading')).toHaveText(label);
+      await expect(card.locator(`[data-testid="recycling-price-${id}"]`)).toHaveText(price);
+      await expect(card).toContainText('Alkaen');
+    }
+    await expect(page.getByText('Kaikki hinnat sisältävät arvonlisäveron 25,5 %.', { exact: true })).toBeVisible();
+    await expect(page.getByText('Arvioitu jätteen vastaanottomaksu', { exact: true })).toBeVisible();
+    await expect(page.getByText('Lopullinen hinta vahvistetaan ennen tilausta.', { exact: false }).first()).toBeVisible();
+    await expect(page.getByTestId('recycling-quote-cta')).toHaveAttribute('href', '#quote');
   });
 
-  test('Kiertokapula shop link opens in a new tab without leaving the site', async ({ page }) => {
+  test('official reception links open safely in a new tab', async ({ page }) => {
     await page.goto('/kierratys');
+    for (const [id, url] of [
+      ['kiertokapula', 'https://kiertokapulayrityspalvelut.fi/hinnasto/'],
+      ['hsy', 'https://www.hsy.fi/jatteet-ja-kierratys/'],
+    ]) {
+      const link = page.getByTestId(`recycling-facility-${id}`);
+      await expect(link).toHaveAttribute('href', url);
+      await expect(link).toHaveAttribute('target', '_blank');
+      await expect(link).toHaveAttribute('rel', 'noopener noreferrer');
+    }
+  });
 
-    const link = page.locator('[data-testid="kiertokapula-shop-link"]');
-    await expect(link).toBeVisible();
-    await expect(link).toHaveAttribute('href', 'https://shop.pinja.cloud/kiertokapula/start');
-    await expect(link).toHaveAttribute('target', '_blank');
-    await expect(link).toHaveAttribute('rel', /noopener/);
-    await expect(link).toHaveAttribute('rel', /noreferrer/);
-
-    await expect(
-      page.getByText('Saat tarkat ohjeet ja rekisterinumeron sähköpostitse.'),
-    ).toBeVisible();
-
-    // Estetään ulkoinen lataus, jotta testi ei riipu Kiertokapulan palvelusta.
-    await page.context().route('https://shop.pinja.cloud/**', (route) => route.abort());
-
-    const popupPromise = page
-      .context()
-      .waitForEvent('page', { timeout: 5000 })
-      .catch(() => null);
-    await link.click();
-    const popup = await popupPromise;
-
-    // Linkki avautuu uuteen välilehteen eikä vie alkuperäistä sivua pois.
-    expect(popup).not.toBeNull();
-    expect(new URL(page.url()).pathname).toBe('/kierratys');
-    await popup?.close();
+  test('price list and fee terms translate together', async ({ page }) => {
+    await page.goto('/kierratys');
+    await page.getByTestId('language-toggle').click();
+    await expect(page.locator('h1')).toHaveText('Recycling services – we collect and transport your items');
+    await expect(page.locator('[data-service="sofa2"]')).toContainText('2-seater sofa recycling');
+    await expect(page.locator('[data-service="sofa2"]')).toContainText('99 €');
+    await expect(page.getByText('Estimated waste reception fee', { exact: true })).toBeVisible();
+    await expect(page.getByTestId('recycling-quote-cta')).toHaveText('Request a quote');
+    await page.getByTestId('kierratys-helper-yes').check();
+    await expect(page.getByTestId('kierratys-helper-terms')).toContainText('Minimum charge 4 h.');
+    await expect(page.getByText('Yes, I would like a helper', { exact: true })).toBeVisible();
   });
 
   test('is reachable as its own choice in the front page service selector', async ({ page }) => {
@@ -84,7 +92,8 @@ test.describe('Kierrätys page', () => {
     await expect(page.locator('[data-testid="kierratys-submit"]')).toBeDisabled();
   });
 
-  test('form submits recycling details to the quote endpoint', async ({ page }) => {
+  for (const helper of [false, true]) {
+  test(`form submits recycling details with helper=${helper}`, async ({ page }) => {
     let payload: Record<string, string> | null = null;
 
     await page.route('**/api/quote', async (route) => {
@@ -98,6 +107,8 @@ test.describe('Kierrätys page', () => {
 
     await page.goto('/kierratys');
     await page.waitForLoadState('networkidle');
+    await expect(page.getByTestId('kierratys-helper-no')).toBeChecked();
+    if (helper) await page.getByTestId('kierratys-helper-yes').check();
 
     await page.locator('[data-testid="kierratys-name"]').fill('Testi Asiakas');
     await page.locator('[data-testid="kierratys-phone"]').fill('0453207900');
@@ -117,7 +128,16 @@ test.describe('Kierrätys page', () => {
     expect(payload!.addresses).toContain('Nouto: Testikatu 1, Riihimäki');
     expect(payload!.message).toContain('Arvioitu määrä: Useampi kuorma');
     expect(payload!.message).toContain('Toivottu ajankohta: Ensi viikon alussa');
+    expect(payload!.message).toContain(helper ? 'Apumies: Kyllä.' : 'Apumies: Ei');
+    if (helper) {
+      expect(payload!.message).toContain('Apumies 4 h 149 €');
+      expect(payload!.message).toContain('lisätunnit 35 €/h');
+      expect(payload!.message).toContain('+25 %');
+    }
+    await expect(page.getByTestId('kierratys-helper-no')).toBeChecked();
   });
+
+  }
 
   test('page and form render on a mobile viewport', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });

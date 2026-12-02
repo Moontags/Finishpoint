@@ -6,6 +6,7 @@ import { AddressAutocompleteField, inputClass } from "@/components/form-fields";
 import { INVALID_EMAIL_MESSAGE, isValidEmail } from "@/lib/email-validation";
 import { useLanguage } from "@/lib/LanguageContext";
 import { services } from "@/lib/services";
+import { apumiesPriceSummary, apumiesPriceTerms } from "@/lib/pricing";
 
 // Kierrätyksellä on oma tarjouspyyntölomake, koska kysytyt tiedot ovat eri kuin
 // kuljetuksissa (ei toimitusosoitetta, mutta jätekuvaus ja arvioitu määrä).
@@ -25,12 +26,14 @@ const emptyForm = {
   pickupAddress: "",
   wasteDescription: "",
   amount: amountOptions[1].value as string,
+  helper: "no",
   preferredTime: "",
   message: "",
 };
 
 export function KierratysQuoteForm() {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
+  const english = language === "en";
   const [formData, setFormData] = useState(emptyForm);
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
   const [feedback, setFeedback] = useState("");
@@ -80,6 +83,9 @@ export function KierratysQuoteForm() {
       const messageLines = [
         `Jätteen/tavaran kuvaus: ${formData.wasteDescription}`,
         `Arvioitu määrä: ${formData.amount}`,
+        formData.helper === "yes"
+          ? `Apumies: Kyllä. ${apumiesPriceSummary()} ${apumiesPriceTerms()}`
+          : "Apumies: Ei",
         `Toivottu ajankohta: ${formData.preferredTime}`,
         formData.message ? `Vapaa viesti: ${formData.message}` : "",
       ].filter(Boolean);
@@ -120,7 +126,7 @@ export function KierratysQuoteForm() {
   return (
     <section
       id="quote"
-      className="grid gap-8 rounded-2xl border border-slate-300 bg-white/30 p-5 shadow-sm backdrop-blur-sm sm:p-8 lg:grid-cols-[0.9fr_1.1fr]"
+      className="grid gap-8 rounded-2xl border border-slate-300 bg-white/30 p-5 shadow-sm sm:p-8 lg:grid-cols-[0.9fr_1.1fr]"
     >
       {/* Vasen – info */}
       <div className="space-y-4">
@@ -134,7 +140,7 @@ export function KierratysQuoteForm() {
         <p className="max-w-xl text-[14px] leading-[1.75] text-slate-700 sm:text-base">
           {t(
             "kierratys.form.intro",
-            "Täytä lomake, niin vahvistamme noutoajan ja lähetämme ohjeet jätemaksun maksamiseen. Vastaamme yleensä saman päivän aikana.",
+            "Täytä lomake, niin vahvistamme lopullisen hinnan ja sovimme noutoajasta. Vastaamme yleensä saman päivän aikana.",
           )}
         </p>
 
@@ -264,11 +270,12 @@ export function KierratysQuoteForm() {
               return (
                 <label
                   key={value}
-                  className={`flex cursor-pointer items-center justify-center gap-2 rounded-xl border px-4 py-3 text-center text-[13px] font-bold transition ${
+                  className={`flex cursor-pointer items-center justify-center gap-2 rounded-xl border px-4 py-3 text-center text-[13px] font-bold transition focus-within:outline focus-within:outline-2 focus-within:outline-[var(--accent)] ${
                     selected
-                      ? "border-blue-500 bg-white/60 text-slate-900 ring-[3px] ring-blue-200"
+                      ? "bg-white/60 text-slate-900"
                       : "border-slate-400 bg-white/30 text-slate-700 hover:bg-white/50"
                   }`}
+                  style={selected ? { borderColor: "var(--accent)" } : undefined}
                 >
                   <input
                     type="radio"
@@ -283,6 +290,27 @@ export function KierratysQuoteForm() {
               );
             })}
           </div>
+        </fieldset>
+
+        <fieldset className="grid gap-3" aria-describedby="kierratys-helper-price kierratys-helper-note">
+          <legend className="pb-1.5 text-[13px] font-semibold text-slate-700">
+            {t("kierratys.form.helper.title")}
+          </legend>
+          <div className="grid gap-3 sm:grid-cols-2">
+            {(["no", "yes"] as const).map(value => (
+              <label key={value} className="flex min-h-12 cursor-pointer items-center gap-3 rounded-xl border border-slate-400 p-3 text-sm font-semibold focus-within:outline focus-within:outline-2 focus-within:outline-[var(--accent)]"
+                style={formData.helper === value ? { borderColor: "var(--accent)" } : undefined}>
+                <input type="radio" name="helper" value={value} checked={formData.helper === value} onChange={handleChange}
+                  data-testid={`kierratys-helper-${value}`} className="h-4 w-4 shrink-0 accent-[var(--accent)]" />
+                {t(`kierratys.form.helper.${value}`)}
+              </label>
+            ))}
+          </div>
+          <p id="kierratys-helper-price" className="text-sm font-semibold leading-6 text-slate-700">
+            {apumiesPriceSummary(english)}
+          </p>
+          {formData.helper === "yes" ? <p className="text-sm leading-6 text-slate-700" data-testid="kierratys-helper-terms">{apumiesPriceTerms(english)}</p> : null}
+          <p id="kierratys-helper-note" className="text-sm leading-6 text-slate-700">{t("kierratys.form.helper.note")}</p>
         </fieldset>
 
         <label
@@ -321,7 +349,7 @@ export function KierratysQuoteForm() {
           type="submit"
           data-testid="kierratys-submit"
           disabled={status === "loading" || !emailIsValid}
-          className="inline-flex items-center justify-center gap-2 rounded-xl border-[0.5px] border-slate-400 bg-white/30 px-6 py-3.5 text-sm font-bold text-slate-900 backdrop-blur-sm transition duration-200 hover:bg-white/60 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60"
+          className="inline-flex items-center justify-center gap-2 rounded-xl border-[0.5px] border-slate-400 bg-white/30 px-6 py-3.5 text-sm font-bold text-slate-900 transition duration-200 hover:bg-white/60 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60"
         >
           {status === "loading"
             ? t("form.sending", "Lähetetään...")

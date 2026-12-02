@@ -3,7 +3,6 @@ import type { Metadata, Viewport } from "next";
 import { Montserrat } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
-import dynamic from "next/dynamic";
 import { LanguageProvider } from "@/lib/LanguageContext";
 
 const montserrat = Montserrat({
@@ -61,7 +60,6 @@ export const metadata: Metadata = {
   },
 };
   
-const ChatWidget = dynamic(() => import("@/components/ChatWidget"), { ssr: false });
 
 export default function RootLayout({
   children,
@@ -85,7 +83,6 @@ export default function RootLayout({
         </Script>
         <LanguageProvider>
           {children}
-          <ChatWidget />
         </LanguageProvider>
       </body>
     </html>

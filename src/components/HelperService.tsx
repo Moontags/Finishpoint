@@ -24,12 +24,7 @@ export function HelperService({ home = false }: { home?: boolean }) {
           </div>
         </div>
       </div>
-      {!home ? (
-        <details className="rounded-xl border border-slate-300 bg-white p-5">
-          <summary className="cursor-pointer font-bold">{english ? "How much does a helper cost?" : "Mitä apumies maksaa?"}</summary>
-          <p className="mt-3">{apumiesPriceSummary(english)}. {apumiesPriceTerms(english)}</p>
-        </details>
-      ) : null}
+
     </section>
   );
 }
