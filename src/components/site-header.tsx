@@ -69,10 +69,10 @@ export function SiteHeader({
             }}
           >
             <Image
-              src="/images/pakuvie-logo-dark.png"
+              src="/images/pakuvie-logo.png"
               alt="Pakuvie"
-              width={160}
-              height={80}
+              width={480}
+              height={350}
               className="h-11 w-auto translate-y-1 object-contain sm:h-13"
               priority
             />

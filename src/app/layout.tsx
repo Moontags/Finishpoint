@@ -21,8 +21,8 @@ export const metadata: Metadata = {
   description: "Pakuvie hoitaa kuljetukset puolestasi. Paku- ja tavarakuljetukset, muutot ja kierrätys Riihimäellä, Hyvinkäällä, Järvenpäässä ja lähialueilla.",
   applicationName: "Pakuvie",
   icons: {
-    icon: { url: "/images/pakuvie-favicon.png", type: "image/png", sizes: "558x558" },
-    apple: "/images/pakuvie-favicon.png",
+    icon: { url: "/images/pakuvie-tab-icon.png", type: "image/png", sizes: "480x480" },
+    apple: "/images/pakuvie-tab-icon.png",
   },
   keywords: [
     "kuljetuspalvelu",
