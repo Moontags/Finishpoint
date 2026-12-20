@@ -2,8 +2,8 @@
 
 import { useEffect, useState } from "react";
 
-// Joulutervehdys etusivulla. Piilottaa itsensä loppiaisen jälkeen, joten
-// sitä ei tarvitse muistaa poistaa käsin (poista komponentti ensi syksynä).
+// Joulutervehdys etusivulla. Jokainen rivinvaihto (\n) tekstissä aloittaa oman rivin.
+// Piilottaa itsensä loppiaisen jälkeen (poista komponentti ensi syksynä).
 const SHOW_UNTIL = Date.UTC(2027, 0, 7); // 7.1.2027
 
 export function SeasonGreeting({ text, className }: { text: string; className?: string }) {
@@ -12,5 +12,13 @@ export function SeasonGreeting({ text, className }: { text: string; className?: 
     if (Date.now() >= SHOW_UNTIL) setVisible(false);
   }, []);
   if (!visible) return null;
-  return <p className={className} role="note">{text}</p>;
+  return (
+    <p className={className} role="note">
+      {text.split("\n").map((line, i) => (
+        <span key={i} style={{ display: "block" }}>
+          {line}
+        </span>
+      ))}
+    </p>
+  );
 }

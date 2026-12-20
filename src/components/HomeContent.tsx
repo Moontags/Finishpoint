@@ -31,7 +31,7 @@ export function HomeContent() {
           <p>{english ? "Fast, reliable transport for individuals and businesses." : "Nopeat ja luotettavat kuljetukset yksityisille ja yrityksille."}</p>
           <SeasonGreeting
             className="home-greeting"
-            text={english ? "Thank you to our customers and partners for the past year! Merry Christmas and a happy New Year!" : "Kiitos asiakkaille ja yhteistyökumppaneille kuluneesta vuodesta! Hyvää joulua ja onnellista uutta vuotta!"}
+            text={english ? "Thank you to our customers and partners for the past year!\nMerry Christmas and a happy New Year!" : "Kiitos asiakkaille ja yhteistyökumppaneille kuluneesta vuodesta!\nHyvää joulua ja onnellista uutta vuotta!"}
           />
         </div>
         <div className="home-hero-image">
