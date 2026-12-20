@@ -8,6 +8,7 @@ import { useLanguage } from "@/lib/LanguageContext";
 import ServiceSelector from "@/components/ServiceSelector";
 import TruckDimensions from "@/components/TruckDimensions";
 import { QuoteRequestForm } from "@/components/quote-request-form";
+import { SeasonGreeting } from "@/components/SeasonGreeting";
 
 const cards = [
   { title: "Pikakuljetukset", en: "Express deliveries", description: "Yksittäiset tavarat luotettavasti perille.", descriptionEn: "Reliable delivery for individual items.", href: "/pesukone-kuljetus", image: "/images/antiikki.png" },
@@ -28,6 +29,10 @@ export function HomeContent() {
           <p className="home-eyebrow">{english ? "Delivered with care" : "Luotettavasti perille"}</p>
           <h1 id="home-title">{english ? "Transport when you need it" : "Kuljetukset silloin kun tarvitset"}</h1>
           <p>{english ? "Fast, reliable transport for individuals and businesses." : "Nopeat ja luotettavat kuljetukset yksityisille ja yrityksille."}</p>
+          <SeasonGreeting
+            className="home-greeting"
+            text={english ? "Thank you to our customers and partners for the past year! Merry Christmas and a happy New Year!" : "Kiitos asiakkaille ja yhteistyökumppaneille kuluneesta vuodesta! Hyvää joulua ja onnellista uutta vuotta!"}
+          />
         </div>
         <div className="home-hero-image">
           <Image src="/images/paku.png" alt={english ? "Pakuvie's transport van" : "Pakuvien kuljetusauto"} fill priority sizes="(max-width: 767px) 100vw, 55vw" className="object-contain" />

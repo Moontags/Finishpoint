@@ -793,3 +793,6 @@ header a[href$="#quote"]:hover, #quote button[type="submit"]:hover:not(:disabled
   .recycling-page .recycling-price-card { transition: none; }
   .recycling-page .recycling-price-card:hover { transform: none; }
 }
+
+/* Joulutervehdys etusivun yläosassa. */
+.home-hero-copy > p.home-greeting { color: #d6d3cc; font-size: 15px; font-style: italic; line-height: 1.6; margin-block: 4px 0; max-width: 440px; }
