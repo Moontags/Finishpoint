@@ -433,7 +433,9 @@ button:focus-visible {
   .home-services { padding-block: 32px; }
   .home-service-grid { grid-template-columns: minmax(0, 1fr); gap: 18px; }
   .home-fleet-grid { grid-template-columns: minmax(0, 1fr); gap: 8px; }
-  .home-fleet-image { max-height: 220px; }
+  .home-fleet-image { max-height: 220px; width: min(100%, 286px); justify-self: center; margin-inline: auto; }
+  /* Kuvatiedostossa auto on hieman oikealla, joten siirretään se optisesti keskelle. */
+  .home-fleet-image img { transform: translateX(-4%); }
   .home-fleet-grid > div:last-child { padding-bottom: 16px; }
   .home-page header a[aria-label="Etusivu"] span.text-\[32px\] { font-size: 27px; }
   .home-quote { padding-block: 24px; }
